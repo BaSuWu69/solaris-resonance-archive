@@ -191,11 +191,30 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </section>
 
 
+<style>
+.music{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;border:1px solid #ffffff2e;background:#0b1118e6;backdrop-filter:blur(10px);box-shadow:0 0 18px #7af0ff44}
+.music button{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff26;background:#ffffff10;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800;line-height:1}
+.music svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .w{display:none}.music.on .w{display:inline}.music.on .x{display:none}
+.music.on #mute{animation:mglow 2.4s ease-in-out infinite}
+@keyframes mglow{50%{box-shadow:0 0 18px #7af0ff,0 0 34px #ffe58a}}
+.vbar{width:54px;height:6px;border-radius:6px;background:#ffffff22;overflow:hidden}
+.vbar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#7af0ff,#ffe58a);transition:width .2s}
+@media(max-width:420px){.vbar{width:34px}.music button{width:38px;height:38px}}
+</style>
+<audio id="bgm" src="bgm.mp3" preload="none"></audio>
+<div class="music" id="music" role="group" aria-label="Background music">
+  <button id="vdown" aria-label="Volume down">−</button>
+  <div class="vbar" aria-hidden="true"><i id="vlvl"></i></div>
+  <button id="vup" aria-label="Volume up">+</button>
+  <button id="mnext" aria-label="Next part of the music"><svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM17 5v14"/></svg></button>
+  <button id="mute" aria-label="Background music: off. Tap to play"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="#fff"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+</div>
 <div class="panel" id="panel" aria-hidden="true">
   <div class="shade" id="shade"></div>
   <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ptitle"></article>
 </div>
-<footer class="foot">Written from in-game Main Quests and community recaps (Wuthering Waves Wiki, Kuro Games patch notes and story guides). Wuthering Waves belongs to Kuro Games; this is an unofficial fan guide.</footer>
+<footer class="foot">Background music: Wuthering Waves soundtrack (Kuro Games), played in shuffled parts. Written from in-game Main Quests and community recaps (Wuthering Waves Wiki, Kuro Games patch notes and story guides). Wuthering Waves belongs to Kuro Games; this is an unofficial fan guide.</footer>
 
 <script>
 {
@@ -520,6 +539,32 @@ blang.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 page.style.transition='opacity .25s';
 addEventListener('scroll',()=>{const r=page.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));bbar.style.width=(t*100)+'%'},{passive:true});
 
+
+
+/* ---------- MUSIC ---------- */
+const SEGS=[[0,73],[73,210],[210,382],[382,497],[497,630],[630,791],[791,941],[941,1081],[1081,1264],[1264,1367],[1367,1461],[1461,1658],[1658,1832],[1832,2024],[2024,2107],[2107,2294],[2294,2438],[2438,2609],[2609,2682],[2682,2793],[2793,2894],[2894,2985],[2985,3076],[3076,3167],[3167,3339],[3339,3411],[3411,3610],[3610,3796],[3796,3870],[3870,4055],[4055,4096],[4096,4204],[4204,4351],[4351,4490],[4490,4609],[4609,4700],[4700,4859],[4859,4956],[4956,5054],[5054,5125],[5125,5203],[5203,5259],[5259,5354],[5354,5427],[5427,5560],[5560,5630]],PART_MAX=240;
+const bgm=document.getElementById('bgm'),mbox=document.getElementById('music'),mb=document.getElementById('mute'),vl=document.getElementById('vlvl');
+let vol=.35,muted=false,mseg=-1,segEnd=0,segStart=0,fading=false;
+try{const v=parseFloat(localStorage.getItem('wwl-vol'));if(v>=0&&v<=1)vol=v;muted=localStorage.getItem('wwl-mute')==='1'}catch(e){}
+const showVol=()=>{vl.style.width=Math.round(vol*100)+'%'};showVol();
+const saveM=()=>{try{localStorage.setItem('wwl-vol',vol);localStorage.setItem('wwl-mute',muted?'1':'0')}catch(e){}};
+const show=on=>{mbox.classList.toggle('on',on);mb.setAttribute('aria-label','Background music: '+(on?'on. Tap to mute':'off. Tap to play'))};
+function ramp(to,ms,done){const from=bgm.volume,t0=performance.now();(function st(n){const k=Math.min(1,(n-t0)/ms);try{bgm.volume=from+(to-from)*k}catch(e){}k<1?requestAnimationFrame(st):done&&done()})(t0)}
+function pick(){let n;do{n=Math.floor(Math.random()*SEGS.length)}while(SEGS.length>1&&n===mseg);return n}
+function jump(fade){mseg=pick();const [a,b]=SEGS[mseg];segStart=a;segEnd=Math.min(b,a+PART_MAX);
+  const go=()=>{try{bgm.currentTime=a}catch(e){}bgm.volume=0;bgm.play().then(()=>{show(true);ramp(vol,1500,()=>fading=false)}).catch(()=>{show(false);fading=false})};
+  if(fade&&!bgm.paused){fading=true;ramp(0,1500,go)}else go()}
+bgm.addEventListener('timeupdate',()=>{if(!fading&&!bgm.paused&&bgm.currentTime>=segEnd-1.5)jump(true)});
+bgm.addEventListener('ended',()=>jump(false));
+const start=()=>{if(mseg<0)jump(false);else{bgm.volume=0;bgm.play().then(()=>{show(true);ramp(vol,800)}).catch(()=>show(false))}};
+const first=e=>{if(e.target.closest&&e.target.closest('#music'))return;off();if(!muted)start()};
+const off=()=>['pointerdown','keydown'].forEach(t=>removeEventListener(t,first,true));
+['pointerdown','keydown'].forEach(t=>addEventListener(t,first,true));
+mb.addEventListener('click',()=>{off();if(bgm.paused){muted=false;start()}else{muted=true;ramp(0,400,()=>bgm.pause());show(false)}saveM()});
+const setVol=d=>{vol=Math.max(0,Math.min(1,Math.round((vol+d)*10)/10));showVol();if(!bgm.paused&&!fading)bgm.volume=vol;saveM()};
+document.getElementById('vup').addEventListener('click',()=>setVol(.1));
+document.getElementById('vdown').addEventListener('click',()=>setVol(-.1));
+document.getElementById('mnext').addEventListener('click',()=>{off();muted=false;saveM();bgm.paused?jump(false):jump(true)});
 
 /* ---------- STARS ---------- */
 const cv=document.getElementById('stars'),cx2=cv.getContext('2d');let stars=[];
