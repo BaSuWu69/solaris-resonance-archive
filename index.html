@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .b4{width:30vw;height:30vw;background:#ffcf5a;right:8vw;bottom:-8vw;animation-delay:-3s}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.15)}}
 #stars{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%}
-.top{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px clamp(16px,3vw,32px);background:#06080cd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px clamp(16px,3vw,32px);background:#06080cd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{letter-spacing:.02em;font-family:'Chakra Petch',sans-serif;font-size:22px;background:linear-gradient(90deg,#ffe58a,#7af0ff,#a98bff,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
 .links{display:flex;gap:4px}
 .links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes twk{0%,100%{opacity:0;transform:translateY(6px)}50%{opacity:.95;transform:translateY(-8px)}}
 .node{position:absolute;transform:translate(-50%,-50%) scale(.3);opacity:0;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards;width:max-content;max-width:150px;text-align:center;z-index:2}
 @keyframes pop{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.orb{width:var(--sz,64px);height:var(--sz,64px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 38%,var(--c2) 100%);box-shadow:0 0 22px var(--c),0 0 50px var(--c);box-shadow:0 0 22px var(--c),0 0 60px color-mix(in srgb,var(--c) 45%,transparent);display:grid;place-items:center;font-family:'Chakra Petch',sans-serif;font-size:calc(var(--sz,64px)*.36);color:#140f22;transition:transform .35s,box-shadow .35s;animation:bob 4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.orb{width:var(--sz,64px);height:var(--sz,64px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 38%,var(--c2) 100%);box-shadow:0 0 22px var(--c),0 0 50px var(--c);box-shadow:0 0 22px var(--c),0 0 60px var(--c);box-shadow:0 0 22px var(--c),0 0 60px color-mix(in srgb,var(--c) 45%,transparent);display:grid;place-items:center;font-family:'Chakra Petch',sans-serif;font-size:calc(var(--sz,64px)*.36);color:#140f22;transition:transform .35s,box-shadow .35s;animation:bob 4s ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .node:hover .orb,.node:focus-visible .orb{transform:scale(1.14);box-shadow:0 0 30px var(--c),0 0 90px var(--c)}
 .node b{font-family:'Chakra Petch',sans-serif;font-weight:400;font-size:16px;text-shadow:0 2px 10px #000,0 0 4px #000}
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .whead{text-align:center;padding:30px 0 10px}
 .whead h2{font-size:clamp(32px,5vw,50px);background:linear-gradient(100deg,#ffe36b,#ff7ad9,#8fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .whead p{color:var(--mut);max-width:60ch;margin:10px auto 16px}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:72px;z-index:5;background:#06080ccc;backdrop-filter:blur(10px);border-radius:16px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:72px;z-index:5;background:#06080ccc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px}
 .toc a{flex:none;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:#140f22;background:var(--c);white-space:nowrap}
 @media(max-width:700px){.toc{position:static}}
 .chap{position:relative;padding:26px 0 8px 28px;border-left:3px solid var(--c);margin-left:8px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
@@ -117,12 +117,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .chap::before{content:"";position:absolute;left:-11px;top:32px;width:19px;height:19px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
 .chap .k{font-size:13px;font-weight:800;color:var(--c)}
 .chap h3{font-size:clamp(24px,3.4vw,32px);margin:4px 0 10px}
-.chap .seg{--a:var(--c);--b:color-mix(in srgb,var(--c) 40%,#fff);margin-bottom:12px}
+.chap .seg{--a:var(--c);--b:#fff;--b:color-mix(in srgb,var(--c) 40%,#fff);margin-bottom:12px}
 .chap .seg button{padding:6px 12px;min-height:38px;font-size:13px}
 .txt{font-size:17px;max-width:68ch;transition:opacity .25s}
 .txt p{margin:0 0 12px}
 .txt.fade{opacity:0}
-.txt.h{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.txt.h{padding:14px 16px;border-radius:14px;background:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
 </style>
 <section class="whole" id="whole">
   <div class="whead">
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .panel.open{visibility:visible}
 .shade{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;background:#05040dcc;opacity:0;transition:opacity .4s}
 .open .shade{opacity:1}
-.sheet{position:relative;width:min(920px,100%);height:100%;overflow-y:auto;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 30%,#120f24) 0,#120f24 340px);transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.9,.2,1);box-shadow:-20px 0 60px #000a}
+.sheet{position:relative;width:min(920px,100%);height:100%;overflow-y:auto;background:linear-gradient(170deg,#120f24 0,#120f24 340px);background:linear-gradient(170deg,color-mix(in srgb,var(--c) 30%,#120f24) 0,#120f24 340px);transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.9,.2,1);box-shadow:-20px 0 60px #000a}
 .open .sheet{transform:none}
 .shead{padding:26px clamp(18px,4vw,40px) 18px;position:relative}
 .close{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff14;font-size:22px;line-height:1}
@@ -146,16 +146,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .shead h2{font-size:clamp(32px,5vw,50px);margin:6px 48px 8px 0}
 .shead p{color:#ddd7f5;margin:0;max-width:62ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
 .sbody{padding:4px clamp(18px,4vw,40px) 40px}
 .swap{animation:slideIn .55s cubic-bezier(.2,.9,.2,1)}
 .swap.back{animation-name:slideBack}
 @keyframes slideIn{from{opacity:0;transform:translateX(60px)}}
 @keyframes slideBack{from{opacity:0;transform:translateX(-60px)}}
-.part{background:var(--card);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:20px;padding:20px clamp(16px,3vw,26px);margin-top:18px;box-shadow:0 10px 30px #0006}
+.part{background:var(--card);border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:20px;padding:20px clamp(16px,3vw,26px);margin-top:18px;box-shadow:0 10px 30px #0006}
 .part header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
-.part h3{font-size:24px;color:color-mix(in srgb,var(--c) 70%,#fff)}
-.part .seg{--a:var(--c);--b:color-mix(in srgb,var(--c) 40%,#fff)}
+.part h3{font-size:24px;color:var(--c);color:color-mix(in srgb,var(--c) 70%,#fff)}
+.part .seg{--a:var(--c);--b:#fff;--b:color-mix(in srgb,var(--c) 40%,#fff)}
 .part .seg button{padding:6px 12px;min-height:38px;font-size:13px}
 .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
 .pnav button{border:1px solid var(--line);background:#ffffff12;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700;text-align:start}
@@ -192,7 +192,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 
 <style>
-.music{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;border:1px solid #ffffff2e;background:#0b1118e6;backdrop-filter:blur(10px);box-shadow:0 0 18px #7af0ff44}
+.music{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;border:1px solid #ffffff2e;background:#0b1118e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 18px #7af0ff44}
 .music button{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff26;background:#ffffff10;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800;line-height:1}
 .music svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .music .w{display:none}.music.on .w{display:inline}.music.on .x{display:none}
@@ -398,7 +398,8 @@ const WHOLE=[
 ];
 const chaps=document.getElementById('chaps'),toc=document.getElementById('toc');
 toc.innerHTML=WHOLE.map((w,i)=>`<a href="#ch${i}" style="--c:${w.c}">${w.k.split(' · ').pop()}</a>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const IO=window.IntersectionObserver||function(cb){this.observe=el=>cb([{isIntersecting:true,target:el}]);this.unobserve=()=>{}};
+const io=new IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function renderWhole(){
   chaps.innerHTML=WHOLE.map((w,i)=>`<article class="chap" id="ch${i}" style="--c:${w.c}"><div class="k">${w.k}</div><h3>${w.t}</h3>${seg(st.mode,'w',i)}<div class="txt ${st.mode}">${fill(w[st.mode])}</div></article>`).join('');
   chaps.querySelectorAll('.chap').forEach(c=>io.observe(c));
@@ -480,7 +481,7 @@ function node(cls,[x,y],glyph,label,sub,b,delay){
 const legend=document.getElementById('legend');
 legend.innerHTML=NATIONS.map(n=>`<button data-id="${n.id}" style="--c:${n.c}"><i></i>${n.name}</button>`).join('')+`<button data-id="traveler" style="--c:#7af0ff"><i></i>Rover</button><button data-id="lore" style="--c:#ffe58a"><i></i>World Lore</button><a href="#whole" style="--c:#fff"><i></i>Whole Story</a><a href="#storybook" style="--c:#ffe06b"><i></i>Storybook</a>`;
 legend.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
-let lastW=0,rt;const ro=new ResizeObserver(()=>{if(Math.abs(tree.clientWidth-lastW)<4)return;lastW=tree.clientWidth;clearTimeout(rt);rt=setTimeout(layout,120)});ro.observe(tree);
+let lastW=0,rt;const relay=()=>{if(Math.abs(tree.clientWidth-lastW)<4)return;lastW=tree.clientWidth;clearTimeout(rt);rt=setTimeout(layout,120)};if(window.ResizeObserver){const ro=new ResizeObserver(relay);ro.observe(tree)}else addEventListener('resize',relay);
 
 /* ---------- PANEL ---------- */
 const panel=document.getElementById('panel'),sheet=document.getElementById('sheet');
@@ -529,7 +530,7 @@ ts.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.trav
 /* ---------- STORYBOOK ---------- */
 const page=document.getElementById('page'),blang=document.getElementById('blang'),bbar=document.getElementById('bbar');
 if(!st.bk)st.bk=st.mode==='h'?'h':'e';
-const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pio.unobserve(e.target)}}),{threshold:.15});
+const pio=new IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pio.unobserve(e.target)}}),{threshold:.15});
 function renderBook(){
   blang.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.bk));
   page.innerHTML=BOOK.map(p=>`<p style="--c:${p.c}">${fill(p[st.bk])}</p>`).join('')+`<p class="end">${st.bk==='h'?'Kahani jaari hai…':'To be continued…'}</p>`;
