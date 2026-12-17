@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solaris Resonance Archive</title>
+<meta name="claude:search" content="An interactive Wuthering Waves lore website drawn as a glowing resonance map: tap the Regions core and sound-wave branches spread out to Jinzhou, Mt. Firmament, the Black Shores, Rinascita, Honami City, Lahai-Roi and Mengzhou. Side branches hold Rover's story and the whole main story, the roots hold world lore and the Fractsidus, and a storybook tells everything as one tale. Every part reads in full, simple, or Hinglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06080c;--ink:#f4f1ff;--mut:#b9b3d6;--card:#17142ecc;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ring{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.node{opacity:1!important;transform:translate(-50%,-50%)!important}.g{stroke-dashoffset:0!important}.fadein{opacity:1!important}.leaf{opacity:.8!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;background:#1fc8e0;left:-12vw;top:-8vw}
+.b2{width:40vw;height:40vw;background:#8a5cff;right:-10vw;top:12vh;animation-delay:-6s}
+.b3{width:44vw;height:44vw;background:#ff5a8a;left:22vw;bottom:-20vw;animation-delay:-11s}
+.b4{width:30vw;height:30vw;background:#ffcf5a;right:8vw;bottom:-8vw;animation-delay:-3s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.15)}}
+#stars{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%}
+.top{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px clamp(16px,3vw,32px);background:#06080cd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.02em;font-family:'Chakra Petch',sans-serif;font-size:22px;background:linear-gradient(90deg,#ffe58a,#7af0ff,#a98bff,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.links{display:flex;gap:4px}
+.links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
+.links a:hover{background:#ffffff14}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:#ffffff14;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;min-height:40px;transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,var(--a,#ff7ad9),var(--b,#b07bff));color:#120f24}
+.lbl{font-size:13px;color:var(--mut)}
+</style>
+<div class="sky"><canvas id="stars"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<header class="top">
+  <a class="brand" href="#tree-top">Solaris Resonance Archive</a>
+  <nav class="links"><a href="#tree-top">The Map</a><a href="#whole">Whole Story</a><a href="#storybook">Storybook</a></nav>
+  <div class="ctrls">
+    <span class="lbl">Read as</span>
+    <div class="seg" id="gmode" role="group" aria-label="Reading mode for everything">
+      <button data-m="d" aria-pressed="true">Full story</button><button data-m="s" aria-pressed="false">Simple</button><button data-m="h" aria-pressed="false">Hinglish</button>
+    </div>
+    <span class="lbl">Your Rover</span>
+    <div class="seg" id="tsel" role="group" aria-label="Choose your Rover" style="--a:#7af0ff;--b:#a98bff">
+      <button data-t="M" aria-pressed="true">Male</button><button data-t="F" aria-pressed="false">Female</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;z-index:1;text-align:center;padding:clamp(26px,4vw,48px) 16px 0;max-width:900px;margin:auto}
+.hero h1{font-size:clamp(34px,6vw,58px);background:linear-gradient(100deg,#fff 10%,#9ff3ff 35%,#ffe9a0 60%,#d2b8ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:640px;margin:12px auto 0;font-size:17px}
+.note{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:#ffffff12;border:1px solid var(--line);font-size:13px;color:#e8e2ff}
+</style>
+<section class="hero" id="tree-top">
+  <h1>Every frequency of Solaris-3, on one map</h1>
+  <p>The Lament still echoes at the heart of this map. Tap the glowing <b>Regions</b> core and sound waves spread out to every land Rover has walked. The side waves hold Rover's own story and the whole main quest, and down below the surface lie the world's oldest secrets and the Fractsidus.</p>
+  <span class="note">Spoilers ahead · covers the main story up to Version 3.8 (Chapter IV, Act V) · unofficial fan guide</span>
+</section>
+
+<style>
+.treewrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 12px 20px}
+#tree{position:relative;width:100%;transition:height .8s cubic-bezier(.3,.9,.3,1)}
+#tsvg{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%;overflow:visible}
+.g{fill:none;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:grow var(--dur,1.3s) ease-out forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.ring{fill:none;stroke:#7af0ff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:sonar 3.3s ease-out infinite}.ring.gold{stroke:#ffe58a}@keyframes sonar{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}.g.faint{opacity:.45}
+.flow{fill:none;stroke-linecap:round;stroke-dasharray:3 22;animation:flow 2.2s linear infinite;opacity:.9}
+@keyframes flow{to{stroke-dashoffset:-50}}
+.fadein{opacity:0;animation:fi 1s ease-out forwards}
+@keyframes fi{to{opacity:1}}
+.leaf{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);opacity:0;animation:twk var(--d) ease-in-out infinite;animation-delay:var(--dl);pointer-events:none}
+@keyframes twk{0%,100%{opacity:0;transform:translateY(6px)}50%{opacity:.95;transform:translateY(-8px)}}
+.node{position:absolute;transform:translate(-50%,-50%) scale(.3);opacity:0;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards;width:max-content;max-width:150px;text-align:center;z-index:2}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.orb{width:var(--sz,64px);height:var(--sz,64px);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 38%,var(--c2) 100%);box-shadow:0 0 22px var(--c),0 0 50px var(--c);box-shadow:0 0 22px var(--c),0 0 60px color-mix(in srgb,var(--c) 45%,transparent);display:grid;place-items:center;font-family:'Chakra Petch',sans-serif;font-size:calc(var(--sz,64px)*.36);color:#140f22;transition:transform .35s,box-shadow .35s;animation:bob 4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.node:hover .orb,.node:focus-visible .orb{transform:scale(1.14);box-shadow:0 0 30px var(--c),0 0 90px var(--c)}
+.node b{font-family:'Chakra Petch',sans-serif;font-weight:400;font-size:16px;text-shadow:0 2px 10px #000,0 0 4px #000}
+.node small{font-size:12px;color:#e2dcff;line-height:1.2;text-shadow:0 1px 6px #000}
+.node.core .orb{--sz:120px;font-size:21px;background:conic-gradient(from 0deg,#7af0ff,#ffe58a,#ff7ab0,#a98bff,#4fe0a4,#7af0ff);color:#fff;animation:spin 18s linear infinite}
+.node.core .orb span{display:grid;place-items:center;width:84%;height:84%;border-radius:50%;background:radial-gradient(circle,#0f3a48,#06080c);animation:spin 18s linear infinite reverse;text-shadow:0 0 12px #7af0ff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node.bud .orb{--sz:92px;font-size:15px;font-family:Nunito,sans-serif;font-weight:800;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffe58a 30%,#7af0ff 62%,#8a5cff 100%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 40px #7af0ff,0 0 110px #ffe58a}}
+.under{position:absolute;left:-12px;right:-12px;bottom:0;background:linear-gradient(#1fc8e000,#0b2a3a88 30%,#140a22cc);border-top:1px solid #7af0ff4d;border-radius:0 0 40px 40px;pointer-events:none}
+.under span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:#9ff3ff;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.legend button,.legend a{border:1px solid var(--line);background:#ffffff10;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;min-height:44px;display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+</style>
+<section class="treewrap" aria-label="Resonance lore map">
+  <div id="tree"><div class="under" id="under"><span>Below the surface: the roots of the Lament</span></div><svg id="tsvg" aria-hidden="true"></svg></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<style>
+.whole{position:relative;z-index:1;max-width:900px;margin:30px auto 0;padding:0 16px}
+.whead{text-align:center;padding:30px 0 10px}
+.whead h2{font-size:clamp(32px,5vw,50px);background:linear-gradient(100deg,#ffe36b,#ff7ad9,#8fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.whead p{color:var(--mut);max-width:60ch;margin:10px auto 16px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:72px;z-index:5;background:#06080ccc;backdrop-filter:blur(10px);border-radius:16px}
+.toc a{flex:none;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:#140f22;background:var(--c);white-space:nowrap}
+@media(max-width:700px){.toc{position:static}}
+.chap{position:relative;padding:26px 0 8px 28px;border-left:3px solid var(--c);margin-left:8px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.chap.in{opacity:1;transform:none}
+.chap::before{content:"";position:absolute;left:-11px;top:32px;width:19px;height:19px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.chap .k{font-size:13px;font-weight:800;color:var(--c)}
+.chap h3{font-size:clamp(24px,3.4vw,32px);margin:4px 0 10px}
+.chap .seg{--a:var(--c);--b:color-mix(in srgb,var(--c) 40%,#fff);margin-bottom:12px}
+.chap .seg button{padding:6px 12px;min-height:38px;font-size:13px}
+.txt{font-size:17px;max-width:68ch;transition:opacity .25s}
+.txt p{margin:0 0 12px}
+.txt.fade{opacity:0}
+.txt.h{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+</style>
+<section class="whole" id="whole">
+  <div class="whead">
+    <h2>The whole story, start to end</h2>
+    <p>Every chapter in order, a paragraph or two each, from Rover's awakening to the Train of Souls. Change the reading mode at the top for all of it, or use the buttons on any one chapter.</p>
+  </div>
+  <nav class="toc" id="toc" aria-label="Chapters"></nav>
+  <div id="chaps"></div>
+</section>
+
+<style>
+.panel{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;z-index:50;display:flex;justify-content:flex-end;visibility:hidden}
+.panel.open{visibility:visible}
+.shade{position:absolute;top:0;left:0;right:0;bottom:0;inset:0;background:#05040dcc;opacity:0;transition:opacity .4s}
+.open .shade{opacity:1}
+.sheet{position:relative;width:min(920px,100%);height:100%;overflow-y:auto;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 30%,#120f24) 0,#120f24 340px);transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.9,.2,1);box-shadow:-20px 0 60px #000a}
+.open .sheet{transform:none}
+.shead{padding:26px clamp(18px,4vw,40px) 18px;position:relative}
+.close{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#ffffff14;font-size:22px;line-height:1}
+.kick{font-size:14px;font-weight:700;color:var(--c)}
+.shead h2{font-size:clamp(32px,5vw,50px);margin:6px 48px 8px 0}
+.shead p{color:#ddd7f5;margin:0;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.sbody{padding:4px clamp(18px,4vw,40px) 40px}
+.swap{animation:slideIn .55s cubic-bezier(.2,.9,.2,1)}
+.swap.back{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-60px)}}
+.part{background:var(--card);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:20px;padding:20px clamp(16px,3vw,26px);margin-top:18px;box-shadow:0 10px 30px #0006}
+.part header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.part h3{font-size:24px;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.part .seg{--a:var(--c);--b:color-mix(in srgb,var(--c) 40%,#fff)}
+.part .seg button{padding:6px 12px;min-height:38px;font-size:13px}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.pnav button{border:1px solid var(--line);background:#ffffff12;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700;text-align:start}
+.pnav small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.foot{position:relative;z-index:1;max-width:1000px;margin:30px auto 0;padding:24px 16px 48px;color:var(--mut);font-size:14px;text-align:center}
+</style>
+<style>
+.book{position:relative;z-index:1;max-width:820px;margin:40px auto 0;padding:0 16px}
+.bhead{text-align:center;padding:40px 0 18px}
+.bhead h2{font-size:clamp(34px,5.5vw,54px);background:linear-gradient(100deg,#ffe06b,#ff7ad9 30%,#b07bff 55%,#38b6ff 75%,#2fe0b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bhead p{color:var(--mut);max-width:58ch;margin:10px auto 16px}
+.bhead .seg{--a:#ffe06b;--b:#ff7ad9}
+.page{position:relative;background:linear-gradient(180deg,#1a1533e6,#120f26f2);border:1px solid #ffffff22;border-radius:28px;padding:clamp(26px,5vw,56px) clamp(20px,5vw,60px);box-shadow:0 30px 80px #0009,inset 0 0 80px #b07bff14}
+.page p{font-size:18px;line-height:1.85;margin:0 0 1.3em;color:#efeaff;opacity:.15;transform:translateY(16px);transition:opacity 1s,transform 1s,text-shadow 1s;text-indent:1.6em}
+.page p.in{opacity:1;transform:none}
+.page p:first-child{text-indent:0}
+.page p:first-child::first-letter{float:left;font-family:'Chakra Petch',sans-serif;font-size:4.2em;line-height:.85;margin:.06em .12em 0 0;color:#ffe06b;text-shadow:0 0 20px #ff7ad9}
+.page p::before{content:"";position:absolute;left:clamp(8px,2vw,22px);width:4px;height:0;margin-top:.5em;border-radius:4px;background:var(--c);box-shadow:0 0 12px var(--c);transition:height 1.2s}
+.page p.in::before{height:1.2em}
+.page .end{text-align:center;font-family:'Chakra Petch',sans-serif;font-size:20px;color:#ffe06b;text-indent:0;opacity:1;transform:none}
+.page .end::before{display:none}
+.bprog{position:sticky;top:70px;height:4px;z-index:6;background:#ffffff14;border-radius:4px;margin-bottom:14px}
+.bprog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ffe06b,#ff7ad9,#b07bff,#38b6ff,#2fe0b4)}
+</style>
+<section class="book" id="storybook">
+  <div class="bhead">
+    <h2>The Storybook of Solaris-3</h2>
+    <p>The whole tale in one telling, with no chapters and no breaks. It begins with the Lament and runs through the Sentinels, the Dark Tide, the Exostrider, Rover's forgotten past and every region, up to Mengzhou. Read it like a book.</p>
+    <div class="seg" id="blang" role="group" aria-label="Storybook language"><button data-l="e" aria-pressed="true">English</button><button data-l="h" aria-pressed="false">Hinglish</button></div>
+  </div>
+  <div class="bprog" aria-hidden="true"><i id="bbar"></i></div>
+  <div class="page" id="page"></div>
+</section>
+
+
+<div class="panel" id="panel" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ptitle"></article>
+</div>
+<footer class="foot">Written from in-game Main Quests and community recaps (Wuthering Waves Wiki, Kuro Games patch notes and story guides). Wuthering Waves belongs to Kuro Games; this is an unofficial fan guide.</footer>
+
+<script>
+{
+const NATIONS=[
+{id:'jinzhou',name:'Jinzhou',el:'Huanglong',c:'#ffd36b',c2:'#c98a12',glyph:'今',archon:'Jué, the Oracle Engine',ideal:'The Lament',tag:'The city of the Magistrate',people:['Jinhsi','Changli','Jiyan','Yangyang','Chixia','Sanhua','Scar','Jué'],parts:[
+{t:'Background',
+d:`<p>Huanglong is a great nation of seven cities, each watched over by a Sentinel, ruled by an Emperor in Mingting. Jinzhou is its frontier city, governed by a Magistrate who takes the city's name, and guarded by Jué, a Sentinel shaped like a dragon of time, sometimes called the Oracle Engine. Long ago Jué descended on Mt. Firmament together with a colossal vessel that serves as its hibernation pod.</p><p>Jinzhou survives in a world scarred by the Lament, the catastrophe that wiped out most of humanity on Solaris-3 and filled the land with Tacet Discords. Its people hold the line with Resonators, the Midnight Rangers on the front, and the scholars of Huaxu Academy.</p>`,
+s:`<p>Jinzhou is a city in the big nation of Huanglong. It is guarded by Jué, a powerful dragon-like Sentinel, and led by a young Magistrate. The world around it was wrecked long ago by a disaster called the Lament, which created monsters called Tacet Discords.</p>`,
+h:`<p>Bhai, Huanglong ek bada nation hai, saat sheher hain, aur har sheher ka ek Sentinel hai, matlab ek divine guardian. Jinzhou unme se ek frontier city hai. Iska guardian hai Jué, time wala dragon, aur sheher ki leader hai Magistrate. Poori duniya, Solaris-3, pehle hi ek bade disaster mein barbaad ho chuki hai jise Lament bolte hain. Usi se Tacet Discords naam ke monsters paida hue. Jinzhou ke log Resonators ke saath milke inse lad rahe hain.</p>`},
+{t:'Chapter I: Jinzhou Rising',
+d:`<p>Rover wakes with no memories and soon meets Yangyang and Chixia, who bring {t:him|her} to Jinzhou. Rover can do something no one else can: absorb the frequencies of Tacet Discords as Echoes. Magistrate Jinhsi has been expecting {t:him|her}, because Jué foretold Rover's arrival. Jué itself has gone missing. Jinhsi breaks an illusion cast by Scar, an Overseer of the Fractsidus, and arrests him. Scar reveals that the cult is hastening the awakening of a Threnodian-class Tacet Discord to bring about a new Lament.</p><p>Rover heads to the Desorock frontline to fight beside General Jiyan and the Midnight Rangers. Then the storm breaks: a vast Tacet Discord outbreak sweeps over Jinzhou, Jinhsi rallies the defenders with a holographic broadcast, and Rover fights through Crownless and Dreamless, awakening the power of Havoc. Afterwards Jinhsi points Rover toward the Black Shores and the truth of {t:his|her} past.</p>`,
+s:`<p>Rover wakes up with no memory and arrives in Jinzhou. The Magistrate, Jinhsi, expected {t:him|her} because of a prophecy. A villain named Scar from the Fractsidus tries to wake a giant monster. A huge monster army attacks Jinzhou, and Rover helps defend the city.</p>`,
+h:`<p>Toh kahani shuru hoti hai jab Rover ki aankh khulti hai, koi yaad nahi. Yangyang aur Chixia milti hain aur Jinzhou le jaati hain. Rover ki ek special power hai: monsters ki frequency ko Echo bana ke absorb karna, jo kisi aur ke paas nahi hai. Magistrate Jinhsi pehle se Rover ka intezaar kar rahi thi, kyunki Jué ne prophecy di thi. Phir aata hai Scar, Fractsidus ka Overseer, ekdum shaatir banda. Jinhsi usko pakad leti hai aur pata chalta hai ki Fractsidus ek Threnodian, matlab boss-level monster, jaga ke naya Lament laana chahte hain. Phir Jinzhou pe monsters ki poori army toot padti hai, Jinhsi broadcast se sabka hausla badhati hai, aur Rover lad ke Havoc power unlock {t:karta|karti} hai. Full action, bhai.</p>`}]},
+{id:'firmament',name:'Mt. Firmament',el:'Huanglong',c:'#a9e1ff',c2:'#3c7fb8',glyph:'岳',archon:'Jué',ideal:'Frozen time',tag:'The mountain where time stands still',people:['Jinhsi','Changli','Jué','Hongzhen','Scar'],parts:[
+{t:'Background',
+d:`<p>Mt. Firmament is the snowbound mountain where Jué first descended. When a great horde of Tacet Discords once attacked Huanglong, the town of Hongzhen suffered badly, so Jué raised a barrier of slowed time around the whole mountain to protect the people living there. Since then, time on Mt. Firmament has never quite flowed like it does elsewhere.</p>`,
+s:`<p>Mt. Firmament is a snowy mountain where Jué protected people long ago by slowing down time around it.</p>`,
+h:`<p>Mt. Firmament ek barfeela pahaad hai, jahan Jué pehli baar utra tha. Bahut pehle monsters ne attack kiya toh Hongzhen town ko bachane ke liye Jué ne poore pahaad ke chaaron taraf time slow kar diya. Tab se wahan time thoda ajeeb chalta hai.</p>`},
+{t:'Chapter I, Act VII: Thaw of Eons',
+d:`<p>After the battle, Jinhsi goes missing and Rover has strange dreams of Jué. With Changli, Rover follows her to Mt. Firmament, where time is in flux. Fractsidus agents and villagers are frozen mid-moment, and Jinhsi is pushing her Resonance ability to its limit. Scar has imprisoned Jué on the mountain. When the crisis is resolved, the Temporal Mandate shifts from the Sentinel to the Magistrate, and time on Mt. Firmament returns to its natural flow.</p><p>Jué then meets Rover as promised and reveals the first real piece of {t:his|her} past: Rover was once Jué's master, and the two of them founded Jinzhou together. Jué notices something unusual about Rover's Tacet Mark just as Abby, the small floating companion who has joined Rover, appears, and the two size each other up. Even Jué does not know where Abby comes from. It tells Rover to visit the Black Shores, where {t:his|her} journey in this world began.</p>`,
+s:`<p>Jinhsi goes missing on the mountain. Rover finds her and frees Jué from Scar's trap. Jinhsi takes over the power to control time there. Jué then tells Rover a secret: they used to be partners who built Jinzhou together.</p>`,
+h:`<p>Battle ke baad Jinhsi gayab ho jaati hai, aur Rover ko Jué ke sapne aane lagte hain. Changli ke saath Rover Mt. Firmament {t:pahunchta|pahunchti} hai, jahan log time mein jame hue hain, statue jaise! Scar ne Jué ko yahin band kar rakha tha. End mein time ki power, Temporal Mandate, Jué se Jinhsi ke paas chali jaati hai aur sab normal ho jaata hai. Phir Jué ek bada raaz kholta hai: Rover pehle Jué {t:ka master tha|ki master thi}, aur dono ne milke Jinzhou banaya tha! Aur Abby, chhoti si udti companion, usko Jué bhi nahi jaanta kahan se aayi. Jué bolta hai, "Black Shores jao, wahin se tumhara safar shuru hua tha."</p>`}]},
+{id:'blackshores',name:'Black Shores',el:'Huanglong',c:'#5fe3e6',c2:'#1b6f8a',glyph:'岸',archon:'Shorekeeper and the Tethys System',ideal:'Fighting the Lament',tag:'The hidden order Rover founded',people:['Shorekeeper','Camellya','Encore','Aalto','Tethys','Abby'],parts:[
+{t:'Background',
+d:`<p>The Black Shores is a secretive organization that works across Solaris-3 to fight Threnodians and Tacet Discords. It recruits members chosen by the Tethys System, and it is watched over by the Shorekeeper, a mysterious being who calls Rover by an old title: the Astral Modulator. The truth comes out slowly. Rover, in a previous iteration, founded the Black Shores and created the Shorekeeper herself.</p>`,
+s:`<p>The Black Shores is a secret group that fights the Lament. It turns out Rover started it long ago and even created its guardian, the Shorekeeper.</p>`,
+h:`<p>Black Shores ek secret organization hai jo poore Solaris-3 pe Lament aur monsters se ladti hai. Members ko Tethys System choose karta hai, aur inki guardian hai Shorekeeper. Twist dekho: Shorekeeper Rover ko "Astral Modulator" bulati hai. Pata chalta hai ki Rover ne hi pichhle janam jaise ek roop mein Black Shores banaya tha, aur Shorekeeper ko bhi!</p>`},
+{t:'Chapter I, Act VIII: To the Shore\'s End',
+d:`<p>Rover returns to the Black Shores and finds them grappling with anomalies, while a threat looms over both the Shores and the Port City of Guixu. The Shorekeeper explains that while Rover was gone, she and the Tethys System kept the Black Shores running. Together they go underground, to where the starry sky waits, and Rover learns more about who {t:he|she} used to be.</p><p>Through Rover's guidance the Shorekeeper realizes her purpose is not only to guard the Shores but can include her own bonds and choices. In the end she sacrifices herself so that Rover can continue the journey.</p>`,
+s:`<p>Rover goes back to the Black Shores, learns more about {t:his|her} past, and the Shorekeeper gives herself up to save Rover.</p>`,
+h:`<p>Rover wapas Black Shores {t:jaata|jaati} hai, jahan gadbad chal rahi hai aur Guixu port city pe bhi khatra hai. Shorekeeper batati hai ki Rover ke peechhe se usne aur Tethys System ne sab sambhala. Dono zameen ke neeche taaron wale aasmaan tak jaate hain aur Rover ke past ke raaz khulte hain. Rover ki wajah se Shorekeeper samajhti hai ki uski life sirf duty nahi hai. Aur end mein, bhai, woh Rover ke liye apni qurbaani de deti hai. Emotional scene.</p>`}]},
+{id:'rinascita',name:'Rinascita',el:'Rinascita',c:'#ff7a9a',c2:'#b0244e',glyph:'♆',archon:'Imperator',ideal:'The Dark Tide',tag:'The island confederation of faith and sea',people:['Cartethyia','Phoebe','Carlotta','Augusta','Iuno','Phrolova','Galbrena','Cantarella'],parts:[
+{t:'Background',
+d:`<p>Rinascita is a confederation of island city-states, Ragunna and Septimont among them, governed by competing bodies and bound together by faith in its Sentinel, Imperator. Its curse is the Dark Tide, a Waveworn Phenomenon that is, in truth, the subconscious ocean of the Rinascitans' shared trauma. The Dark Tide first rose when Imperator clashed with Leviathan, the Threnodian of Assimilation, and it has ravaged the islands more than once.</p><p>To destroy Leviathan, Imperator split off parts of its own power and planned to create Fleurdelys, a shared artificial Resonator, and to find a Blessed Maiden. But Leviathan twisted that plan, creating a girl named Cartethyia through Imperator's own return pod and planting her with a human family in Egla Town. On the day she was to be crowned as the Blessed Maiden, Fleurdelys, the second Dark Tide struck. She resisted the Threnodian, gave up her own power to Imperator, and the Dark Tide was sealed in Avinoleum.</p>`,
+s:`<p>Rinascita is a group of island cities guarded by a Sentinel called Imperator. A monster called Leviathan creates the Dark Tide, a flood made of people's shared pain. Long ago, a girl named Cartethyia was meant to be the hero who stops it.</p>`,
+h:`<p>Rinascita islands ka ek group hai, Ragunna aur Septimont jaise sheher, aur sab Imperator naam ke Sentinel ko maante hain. Yahan ka sabse bada problem hai Dark Tide, jo asal mein logon ke dukh aur trauma ka samundar hai. Ye tab bana jab Imperator ki ladai hui Leviathan se, jo assimilation ka Threnodian hai. Imperator ne Leviathan ko khatam karne ka plan banaya, par Leviathan ne usme gadbad karke Cartethyia naam ki ladki bana di aur usko ek normal family mein chhupa diya. Jis din Cartethyia ko Blessed Maiden banna tha, usi din doosra Dark Tide aa gaya. Usne lad ke Dark Tide ko Avinoleum mein seal kiya.</p>`},
+{t:'Chapter II: Even When Divinity Remains Silent',
+d:`<p>Rover sails to Rinascita and is drawn into its politics, faith and families: Phoebe of the Order, Carlotta of the Montelli family, Zani, Brant, Roccia and Cantarella. The Fractsidus, under the Overseer Cristoforo, are working to fully revive Leviathan, and the Overseer Phrolova is among them. In Avinoleum, Rover learns Cartethyia's true story. In Septimont, Rover meets the Ephor Augusta and the Priestess Iuno, and walks beside Lupa until Lupa is "erased" from the story by the anomaly. Fenrico, the Primus, falls under Leviathan's control, wakes, and spends his power sealing the gate. Phrolova races Rover for the Gem, hoping to bring back the dead, and Rover tells her the dead cannot return.</p><p>At the end, Imperator reveals the origins of Rinascita and its ties to Leviathan. Leviathan, revived through the Gem, merges with the Dark Tide. Because Rover bears the Mark of the Dark Tide, Leviathan can read Rover's thoughts, so Galbrena and Cartethyia keep their plan secret: Galbrena's Dark Tide bullet sends the frequency of Cartethyia's humanity into the tide, and since Leviathan can discern belief but not truth, Rover has to truly believe she is dead. With all of Rinascita fighting together, Rover defeats Leviathan. The Paradise collapses, the endless night fades, and dawn breaks over Rinascita, though Imperator is lost.</p>`,
+s:`<p>The Fractsidus try to bring Leviathan back. Rover meets many people across the islands, learns Cartethyia's story, and stops the villains. In the final battle, a clever trick lets everyone defeat Leviathan, but the Sentinel Imperator is lost.</p>`,
+h:`<p>Rover Rinascita {t:pahunchta|pahunchti} hai aur wahan ki politics, faith aur families ke beech phas {t:jaata|jaati} hai: Phoebe, Carlotta, Zani, Brant, Roccia, Cantarella. Fractsidus, Cristoforo ke under, Leviathan ko poora jagana chahte hain, aur Phrolova bhi unme hai. Septimont mein Augusta aur Iuno milte hain. Lupa ek anomaly mein "erase" ho jaati hai. Fenrico apni saari power laga ke gate seal karta hai. Phrolova Gem ke liye race karti hai taaki mare hue logon ko wapas la sake, aur Rover {t:bolta|bolti} hai, "Mare hue wapas nahi aate." Final mein mast twist: Leviathan Rover ke dimag padh sakta hai, toh Galbrena aur Cartethyia apna plan Rover se bhi chhupati hain! Galbrena ki goli Cartethyia ki insaaniyat ko Dark Tide mein bhej deti hai, aur Rover ko sach mein lagta hai ki Cartethyia mar gayi. Leviathan sirf belief padh sakta hai, sach nahi, isliye trick kaam kar gayi. Sab milke Leviathan ko harate hain aur Rinascita mein subah hoti hai. Par Imperator chala gaya. Bittersweet ending.</p>`}]},
+{id:'chronorift',name:'Chronorift Metropolis',el:'Black Shores',c:'#ff8ad8',c2:'#8a3ad6',glyph:'刻',archon:'None known',ideal:'A looping Lament',tag:'Honami City, the fallen city frozen in time',people:['Chisa','Buling','Valentina'],parts:[
+{t:'Background',
+d:`<p>Chronorift Metropolis is Honami City, a modern city that fell to the Lament and is now trapped in a time loop, with the catastrophe repeating again and again under iridescent skies. It lies within the Black Shores' sphere and opens up when the Black Shores detects a high-frequency anomaly there.</p>`,
+s:`<p>Honami City is a modern city stuck in a time loop, living its destruction over and over.</p>`,
+h:`<p>Honami City ek modern sheher hai jo Lament mein gir gaya aur ab ek time loop mein phasa hai. Wahi tabaahi baar baar repeat hoti hai, rangeen aasmaan ke neeche. Bilkul Groundhog Day, par horror wala.</p>`},
+{t:'Chapter II, Act XII: Stagnant Dawn on Wastelands',
+d:`<p>After Rinascita, the Black Shores picks up a strange high-frequency anomaly. Rover follows it into Honami City and races through the looping city to break the recurring Lament. Here Rover meets Chisa, a Startorch Academy alumna, and the segue "Flowing Starlight in the Iris" leads onward: Chisa takes Rover toward her old school and the hidden land of Lahai-Roi.</p>`,
+s:`<p>Rover breaks the time loop in Honami City and meets Chisa, who leads {t:him|her} to Lahai-Roi.</p>`,
+h:`<p>Rinascita ke baad Black Shores ko ek ajeeb signal milta hai. Rover Honami City {t:jaata|jaati} hai, loop todne ki koshish {t:karta|karti} hai, aur wahan milti hai Chisa, Startorch Academy ki purani student. Wahi Rover ko agle safar, Lahai-Roi, ki taraf le jaati hai.</p>`}]},
+{id:'lahairoi',name:'Lahai-Roi',el:'Lahai-Roi',c:'#9b8cff',c2:'#4a3bd6',glyph:'✧',archon:'The Exostrider, later named "Lahai-Roi"',ideal:'Voidmatter',tag:'The warm world beneath the Frostlands',people:['Aemeath','Lynae','Mornye','Chisa','Lucilla','Luuk Herssen','Sigirka','Exostrider'],parts:[
+{t:'Background',
+d:`<p>Lahai-Roi is a warm, humid haven deep beneath the Roya Frostlands. After an ancient polar shift made the region Solaris-3's new pole, the surface-dwelling Roya moved below. During the Second Lament, Voidmatter overflowed and damaged the land, so the Exostrider, a vast, technologically advanced mechanoid, shed its own components to form the Exoswarm and restore the ecology. It guided the Roya to resettle beneath the frozen expanse, and gave its Reactor Core, much like a heart, to bring Lahai-Roi to life, falling dormant for centuries. Today Lahai-Roi is home to Startorch Academy, an academic metropolis.</p>`,
+s:`<p>Lahai-Roi is an underground world kept alive by a giant robot called the Exostrider, which gave up its own heart to save the land after a disaster. A big school, Startorch Academy, is there now.</p>`,
+h:`<p>Lahai-Roi ek garam, hara-bhara underground world hai, Frostlands ke neeche. Pole shift ke baad Roya log upar ki thand se bachne neeche aa gaye. Second Lament mein Voidmatter ne sab barbaad kar diya, toh Exostrider naam ke giant robot ne apne parts se Exoswarm banaya, zameen theek ki, aur apna Reactor Core, matlab apna dil, de ke Lahai-Roi ko zinda kiya. Phir khud sadiyon ke liye so gaya. Aaj wahan Startorch Academy hai, ek poora college city.</p>`},
+{t:'Chapter III: To the Stars Yet to Shine',
+d:`<p>Rover dives through a Void Storm into Lahai-Roi, meets the student Lynae, and enrols at Startorch Academy. There Rover keeps glimpsing a girl, Aemeath, and learns she is the Exostrider's Resonator: a Startorch student from the future who travelled through Voidspace. When the Exostrider and the Threnodian Aleph-1 arrived on Solaris, Aemeath helped complete the seal and was exiled beyond the Stridergate along with Aleph-1. As a digital ghost she is immune to Voidmatter, so she can use Voidspace to return to the past and close the causal loop that keeps Lahai-Roi alive. Sigillum seizes her; she breaks free, takes control of the Exostrider, and sacrifices herself to hold Aleph-1 back. And she is far closer to Rover than anyone guessed: she is Rover's daughter.</p><p>During the New Solar Celebration, President Lucilla senses a foreign frequency in the Academy's Dark Side, and Rover hunts an infiltrator while helping Sigirka. When Voidmatter threatens to erupt with Lahai-Roi at ground zero, the evacuation begins. In the end Aemeath takes the Exoswarm as her new body, Rover frees her from the closed loop for good, and the Exostrider, carrying its guilt and a renewed will to fight for humanity, ascends to become a Sentinel. It asks Rover's permission to take the name "Lahai-Roi", leaves a gift for its people in Rover's Cassette, and departs Solaris-3, able to return one day. Back at Startorch, Lucilla and Rover help save Rabelle College from being shut down.</p>`,
+s:`<p>Rover goes to a school in an underground world and meets Aemeath, a ghost girl tied to the giant robot. She turns out to be Rover's daughter from the future. Together they stop a space monster called Aleph-1, Aemeath gets a new body, and the robot becomes a Sentinel and leaves to protect the stars.</p>`,
+h:`<p>Rover Void Storm se kood ke Lahai-Roi {t:pahunchta|pahunchti} hai, Lynae milti hai, aur Startorch Academy mein admission! Wahan baar baar ek ladki dikhti hai, Aemeath. Pata chalta hai woh Exostrider ki Resonator hai, future se aayi ek student, aur ab ek digital ghost. Usne Aleph-1 naam ke Threnodian ko seal karne mein help ki aur khud bhi uske saath bahar exile ho gayi. Woh time loop poora karne ke liye past mein aati rehti hai, taaki Lahai-Roi bacha rahe. Aur sabse bada shock: Aemeath Rover ki beti hai! Rona aa jaata hai, bhai. End mein Aemeath ko Exoswarm se naya body milta hai, Rover usko loop se azaad {t:karta|karti} hai, aur Exostrider Sentinel ban ke apna naam "Lahai-Roi" rakhta hai aur taaron ki taraf chala jaata hai, wapas aane ka wada karke.</p>`}]},
+{id:'mengzhou',name:'Mengzhou',el:'Huanglong',c:'#ffa36b',c2:'#c2412b',glyph:'梦',archon:'Hsin, the Moon Fox',ideal:'The Somnoire',tag:'The Land of Xuanfang',people:['Suisui','Yangyang','Liangyu','Hsin','Muyu','Lily','Qingxiao'],parts:[
+{t:'Background',
+d:`<p>Mengzhou is another city of Huanglong, home to the Land of Xuanfang, Xuanfang Hold and its Wardens, and the Automata Mechanics of Zhuojun Atelier. Its Sentinel is Hsin, the Moon Fox, who chooses partners and keeps the Simulacrum Nexus, the framework that underpins Xuanfang Hold's fundamental order. Mengzhou also borders the Somnoire, a realm of dreams where buried history can resurface.</p>`,
+s:`<p>Mengzhou is a city of Huanglong with a fox-like Sentinel named Hsin, puppet-makers, and a dream realm called the Somnoire.</p>`,
+h:`<p>Mengzhou bhi Huanglong ka ek sheher hai. Yahan Land of Xuanfang hai, Wardens hain, puppets aur machines banane wale Zhuojun Atelier hain. Iska Sentinel hai Hsin, ek Moon Fox, jo Simulacrum Nexus sambhalti hai, matlab poore Xuanfang Hold ka system. Aur paas mein hai Somnoire, sapno ki duniya, jahan purani history wapas jaag sakti hai.</p>`},
+{t:'Chapter IV: Rebirth From the Depths',
+d:`<p>Back from Lahai-Roi, Rover hears that Yangyang has disappeared on an expedition. With her elder sister Suisui, director of the Zhaoming Commerce Guild, Rover heads into the fog of Xuanfang, meets the Warden Liangyu, and battles rogue Autopuppets and escaped Tacet Discords. Suisui had made a secret pact with Hsin and tries to bend it to save Yangyang, and Hsin strips her of her status as a chosen partner for breaking the deal. The clues point to Zhuojun Atelier and a mysterious Artisan who covets the Sentinel's technology, leading to a battle with Muyu and the Thousand-Puppet Pavilion.</p><p>Later Rover follows a pendant left by the Nethermancer, the "Cat of the Nether Lamp", and, as rumours spread during the Waking Moon Festival that Xuanfang Hold is doomed, goes deep into the Simulacrum Nexus to repair its Heart Realms, one of which is held by Suhsin, beyond Hsin's reach. Then a man from the New Federation is pulled through a door into Xuanfang, claiming that the Federated Cities' Resonator War has resurfaced inside the Somnoire. Rover boards the Train of Souls, a wartime military train that carries the dead toward a home they cannot remember, and meets Lily, a psychotherapist whose story reaches back to the Resonator War. Lily lays her comrades' regrets to rest and runs on toward tomorrow.</p>`,
+s:`<p>Rover helps find Yangyang in Mengzhou, fights puppet-makers who want the Sentinel's power, repairs the heart of the city's system, and helps the spirits on a ghost train find peace.</p>`,
+h:`<p>Lahai-Roi ke baad pata chalta hai ki Yangyang gayab hai! Rover uski badi behen Suisui ke saath Xuanfang ke kohre mein {t:jaata|jaati} hai, Warden Liangyu milti hai, aur rogue puppets se ladai hoti hai. Suisui ne Sentinel Hsin ke saath secret deal ki thi, aur behen ko bachane ke liye deal todi, toh Hsin ne uska status cheen liya. Clues milte hain Zhuojun Atelier aur ek Artisan tak jo Sentinel ki technology chahta hai, aur Muyu ki puppet army se fight. Phir Simulacrum Nexus ke andar jaake system ke "Heart Realms" repair karne padte hain. Aur latest act mein ek Train of Souls aati hai, bhai, mare hue sainikon ki train jo ghar dhoondh rahi hai. Wahan Lily milti hai, jo un sabki yaadein sambhal ke aage badhti hai. Bahut emotional act hai.</p>`}]},
+{id:'fractsidus',name:'The Fractsidus',el:'Antagonists',c:'#ff4a5e',c2:'#6e0f2a',glyph:'✖',archon:'Overseers such as Scar, Phrolova and Cristoforo',ideal:'The "True Lament"',tag:'The cult that wants the world to end',people:['Scar','Phrolova','Cristoforo','Masks of Constraint','Threnodians'],parts:[
+{t:'Who they are',
+d:`<p>The Fractsidus are the main villains of Solaris-3. They see the Lament not as an apocalypse but as a necessary step in human evolution, and they want to bring on the next one, which they call the "True Lament". They believe people must absorb Tacet Discords into themselves to evolve. Unlike Rover, who can do this safely, their members are visibly changed, with body parts of Tacet Discords grafted onto them, and they must wear Masks of Constraint to stop their bodies rejecting the merge.</p><p>Their Overseers lead their schemes: Scar in Jinzhou, Cristoforo and Phrolova in Rinascita. Their method is always the same: wake a Threnodian, the most powerful kind of Tacet Discord, and let the world drown.</p>`,
+s:`<p>The Fractsidus are a cult who want to cause another Lament, because they think it will make humans evolve. They fuse monsters into their own bodies.</p>`,
+h:`<p>Fractsidus is game ke main villains hain, bhai. Inko lagta hai Lament koi tabaahi nahi, balki insaanon ka evolution hai! Isliye agla Lament, "True Lament", jaldi laana chahte hain. Ye log monsters ko apne body mein fuse karte hain aur unke haath-pair ajeeb ho jaate hain, aur body reject na kare isliye Mask of Constraint pehente hain. Inke leaders, Overseers, hain jaise Scar, Phrolova aur Cristoforo. Inka har plan ek hi hota hai: koi Threnodian jagao aur duniya ko doobne do.</p>`},
+{t:'The Threnodians',
+d:`<p>Threnodians are the apex Tacet Discords. Jinzhou faced the threat of a Threnodian awakening in Chapter I. Leviathan, the Threnodian of Assimilation, controls Rinascita's Dark Tide, and fought Imperator in ancient times. Aleph-1 arrived with the Exostrider from beyond the stars and was sealed beyond the Stridergate. Each time, the fight against a Threnodian has cost the world a Sentinel, a hero, or a piece of its history.</p>`,
+s:`<p>Threnodians are the strongest monsters, like Leviathan and Aleph-1. Each one has caused huge damage.</p>`,
+h:`<p>Threnodians matlab monsters ke boss. Leviathan Rinascita ka Dark Tide chalata hai, aur Aleph-1 taaron ke paar se aaya tha. Har baar inse ladne mein duniya ne kuchh na kuchh khoya hai: koi Sentinel, koi hero, ya history ka koi hissa.</p>`}]}
+];
+
+const TRAVELER=[
+{t:'The amnesiac Rover',
+d:`<p>Rover wakes from a deep slumber with no memories in a world already shattered by the Lament. {t:He|She} has one unique gift: {t:he|she} can absorb Tacet Discords' frequencies as Echoes and use their power safely, something the Fractsidus can only imitate through painful grafting. Rover also seems able to resonate with more than one element, beginning with Spectro and awakening Havoc in the battle for Jinzhou.</p>`,
+s:`<p>Rover wakes up with no memory and has a special power: {t:he|she} can turn monsters into Echoes and use their abilities.</p>`,
+h:`<p>Rover ki kahani yahan se shuru hoti hai: gehri neend se jaagna, aur kuchh yaad nahi. Par ek superpower hai: monsters ki frequency absorb karke unko Echo bana lena aur safely use karna. Fractsidus wale yahi cheez zabardasti body mein ghusa ke karte hain, par Rover ke liye ye natural hai.</p>`},
+{t:'Abby',
+d:`<p>Soon after the battle for Jinzhou, Rover gains a new companion: Abby, a small floating cat-like being who talks freely with everyone and travels with Rover in search of {t:his|her} past. Even Jué, the Sentinel of time, cannot tell where Abby comes from.</p>`,
+s:`<p>Abby is Rover's small floating cat-like friend. No one knows where Abby comes from.</p>`,
+h:`<p>Abby Rover ki chhoti si udti hui billi jaisi dost hai, jo sabse baatein karti hai. Mazedaar baat: Jué jaisa time ka Sentinel bhi nahi jaanta Abby kahan se aayi!</p>`},
+{t:'Who Rover used to be',
+d:`<p>Piece by piece, the world remembers Rover better than {t:he|she} remembers {t:him|her}self. Jué reveals that Rover was once its master and that the two of them founded Jinzhou together. The Shorekeeper calls Rover the Astral Modulator: in a previous iteration, Rover founded the Black Shores and created the Shorekeeper. In Lahai-Roi, the girl Aemeath, a Startorch student from the future, turns out to be Rover's daughter.</p>`,
+s:`<p>Rover was important long ago: {t:he|she} built Jinzhou with Jué, founded the Black Shores, and has a daughter from the future named Aemeath.</p>`,
+h:`<p>Rover ko khud kuchh yaad nahi, par duniya ko Rover yaad hai! Jué bolta hai, "Tum mere master the, humne milke Jinzhou banaya." Shorekeeper bulati hai "Astral Modulator", kyunki Rover ne hi Black Shores aur Shorekeeper ko banaya tha. Aur Lahai-Roi mein sabse bada shock: Aemeath, future se aayi ladki, Rover ki beti hai.</p>`},
+{t:'What Rover fights for',
+d:`<p>Across every region, Rover is asked the same question in different forms: is the Lament fate, or something people can stand against? The Fractsidus say it is evolution. Jinhsi, Cartethyia, Aemeath and the Exostrider all choose otherwise, and Rover stands with them, helping each place face its own Waveworn Phenomenon.</p>`,
+s:`<p>Rover keeps helping people stand up to the Lament instead of giving in to it.</p>`,
+h:`<p>Har jagah ek hi sawaal hai: Lament kismat hai ya usse ladaa ja sakta hai? Fractsidus bolte hain, "Ye evolution hai, hone do." Par Jinhsi, Cartethyia, Aemeath aur Exostrider sab ne ladna chuna, aur Rover hamesha unke saath {t:khada rehta|khadi rehti} hai.</p>`}
+];
+
+const LORE=[
+{t:'Solaris-3 and the Lament',
+d:`<p>Wuthering Waves is set on the planet Solaris-3. Long ago a catastrophe called the Lament wiped out most of humanity and filled the world with Tacet Discords. Humanity survives in a handful of protected cities and nations, chief among them Huanglong, Rinascita and Lahai-Roi. Later, a Second Lament struck Lahai-Roi with an overflow of Voidmatter.</p>`,
+s:`<p>The world, Solaris-3, was nearly destroyed by a disaster called the Lament. People now live in a few protected nations.</p>`,
+h:`<p>Game ki duniya ka naam Solaris-3 hai. Bahut pehle Lament aaya aur zyada tar insaan khatam ho gaye. Ab log kuchh protected nations mein rehte hain: Huanglong, Rinascita, Lahai-Roi. Baad mein Lahai-Roi pe Second Lament bhi aaya, Voidmatter ke saath.</p>`},
+{t:'Tacet Discords and Echoes',
+d:`<p>Tacet Discords are sentient beings formed from the leftover chaotic frequency energy of Waveworn Phenomena, with ever-changing, amorphous forms. They are widely believed to come from Tacet Fields. Their frequencies can be captured as Echoes, which Rover absorbs and wields safely.</p>`,
+s:`<p>Tacet Discords are monsters made of chaotic sound energy. Their power can be captured as Echoes.</p>`,
+h:`<p>Tacet Discords woh monsters hain jo bachi hui chaotic frequency energy se bante hain, shape badalte rehte hain. Inki frequency pakad ke Echo banaya jaata hai, aur Rover inko safely use kar {t:sakta|sakti} hai.</p>`},
+{t:'Resonators and Waveworn Phenomena',
+d:`<p>Resonators are people who can resonate with frequencies and fight with them. Each region suffers its own Waveworn Phenomenon: the looping Lament of Honami City, the frozen time of Mt. Firmament, Rinascita's Dark Tide, and the Voidmatter of Lahai-Roi.</p>`,
+s:`<p>Resonators are people with frequency powers. Every region has its own strange disaster, called a Waveworn Phenomenon.</p>`,
+h:`<p>Resonators woh log hain jo frequency se power use karte hain, apne game ke characters. Aur har region ka apna Waveworn Phenomenon hai, jaise Rinascita ka Dark Tide ya Lahai-Roi ka Voidmatter.</p>`},
+{t:'Sentinels',
+d:`<p>Sentinels are supernatural beings that protect and guide humanity. Each of Huanglong's seven cities has one, like Jué in Jinzhou and Hsin in Mengzhou. Imperator guarded Rinascita until the war with Leviathan, and the Exostrider rose to Sentinel status and took the name "Lahai-Roi". A fundamental law holds that a Sentinel, like a Threnodian, can have only one Resonator.</p>`,
+s:`<p>Sentinels are god-like guardians of cities, like Jué and Hsin. Each can have only one special Resonator partner.</p>`,
+h:`<p>Sentinels matlab sheheron ke divine guardians. Jinzhou ka Jué, Mengzhou ki Hsin, Rinascita ka Imperator, aur ab Exostrider bhi "Lahai-Roi" naam ka Sentinel ban gaya. Rule ye hai ki har Sentinel ka sirf ek Resonator ho sakta hai.</p>`},
+{t:'The Black Shores',
+d:`<p>The Black Shores works with nations across Solaris-3 to fight the Lament. Its members are chosen by the Tethys System and guarded by the Shorekeeper. It was founded by Rover in a previous iteration, as the Astral Modulator.</p>`,
+s:`<p>The Black Shores is the secret group that fights the Lament, founded by Rover long ago.</p>`,
+h:`<p>Black Shores Lament se ladne wali secret team hai, Tethys System members chunta hai, aur ise Rover ne hi pehle banaya tha.</p>`},
+{t:'The New Federation and the Resonator War',
+d:`<p>Beyond the nations Rover has walked through lies the New Federation. Its Federated Cities once fought a Resonator War, and in Chapter IV that buried history resurfaces inside the Somnoire. Chase, head of Lahai-Roi's Spacetrek Collective, also returns from the New Federation.</p>`,
+s:`<p>The New Federation is another nation that once had a terrible Resonator War.</p>`,
+h:`<p>New Federation ek aur nation hai, jahan kabhi Resonators ke beech ek bhayanak war hua tha. Mengzhou ke Somnoire mein wahi purani war ki yaadein wapas jaag gayi.</p>`}
+];
+
+const BOOK=[
+{c:'#9fe9ff',e:`Long ago, the world of Solaris-3 was struck by the Lament. No one alive remembers exactly what it was, only what it left behind: most of humanity gone, the land scarred, and the air itself carrying strange frequencies. From the leftover chaos of those frequencies came the Tacet Discords, shapeless, ever-changing beings that swarm out of Tacet Fields and devour whatever they touch.`,
+h:`Bahut pehle Solaris-3 naam ki duniya pe Lament aaya. Aaj koi nahi jaanta woh asal mein kya tha, bas itna pata hai ki usne kya chhoda: zyada tar insaan khatam, zameen barbaad, aur hawa mein ajeeb frequencies. Unhi bachi hui chaotic frequencies se paida hue Tacet Discords, aise monsters jinki koi fix shape nahi, jo Tacet Fields se nikalte hain aur jo milta hai use kha jaate hain.`},
+{c:'#9fe9ff',e:`But the Lament also left something else. Some people found they could resonate with frequencies and fight back: the Resonators. And across the world, great beings called Sentinels rose to protect and guide humanity. In Huanglong, a nation of seven cities, each city had its own Sentinel. Long before history, a dragon-like Sentinel of time named Jué descended on Mt. Firmament with a colossal vessel that would serve as its hibernation pod, and when Tacet Discords once overran the mountain town of Hongzhen, Jué wrapped the whole mountain in slowed time to keep its people safe.`,
+h:`Par Lament ne ek aur cheez bhi chhodi. Kuchh logon ko pata chala ki woh frequencies ke saath resonate kar sakte hain aur lad sakte hain: yahi bane Resonators. Aur duniya bhar mein Sentinels naam ke divine guardians aaye. Huanglong ke saat sheheron mein har ek ka apna Sentinel tha. Jué, time ka dragon jaisa Sentinel, bahut pehle Mt. Firmament pe utra tha. Jab monsters ne Hongzhen town pe hamla kiya, toh Jué ne poore pahaad ke chaaron taraf time slow kar diya taaki log bach sakein.`},
+{c:'#ff7a9a',e:`Far across the sea, in the islands of Rinascita, the Sentinel Imperator fought Leviathan, the Threnodian of Assimilation, and their clash gave birth to the Dark Tide: an ocean made from the shared trauma of the Rinascitan people. To destroy Leviathan, Imperator split off parts of its own power and planned to create Fleurdelys, a shared Resonator, and to find a Blessed Maiden. Leviathan twisted the plan, shaping a girl named Cartethyia through Imperator's own return pod and hiding her with a family in Egla Town. On the day she was to be crowned, the second Dark Tide struck. Cartethyia turned against the Threnodian, gave up her own awakened power to Imperator, and the Dark Tide was sealed in Avinoleum.`,
+h:`Samundar ke paar Rinascita ke islands mein Sentinel Imperator ki ladai hui Leviathan se, jo assimilation ka Threnodian hai. Isi ladai se bana Dark Tide, ek aisa samundar jo logon ke dukh aur trauma se bana hai. Imperator ne Leviathan ko khatam karne ke liye plan banaya, par Leviathan ne us plan ko ulta mod diya aur Cartethyia naam ki ladki bana ke ek family mein chhupa di. Jis din usko Blessed Maiden banna tha, doosra Dark Tide aa gaya. Cartethyia Leviathan ke khilaaf khadi ho gayi, apni power Imperator ko de di, aur Dark Tide ko Avinoleum mein seal kar diya gaya.`},
+{c:'#9b8cff',e:`Under the Roya Frostlands, another story was being written in a loop. When an ancient polar shift turned the region into Solaris-3's new pole, the Roya moved underground. Then the Second Lament came and Voidmatter overflowed. A giant mechanoid, the Exostrider, shed its own parts to form the Exoswarm and heal the land, led the Roya beneath the ice, and gave its Reactor Core, its heart, to bring Lahai-Roi to life, sleeping for centuries afterwards. When the Exostrider and the Threnodian Aleph-1 first arrived on Solaris, a Resonator named Aemeath helped complete the seal and was exiled beyond the Stridergate with Aleph-1. She came from the future. History needed her to have been there.`,
+h:`Roya Frostlands ke neeche ek aur kahani chal rahi thi, ek loop mein. Pole shift ke baad Roya log zameen ke neeche aa gaye. Phir Second Lament aaya aur Voidmatter phail gaya. Exostrider naam ke giant robot ne apne hi parts se Exoswarm banaya, zameen theek ki, Roya ko barf ke neeche le gaya, aur apna dil, Reactor Core, de ke Lahai-Roi ko zinda kiya. Phir sadiyon ke liye so gaya. Jab Exostrider aur Aleph-1 naam ka Threnodian pehli baar Solaris aaye the, tab Aemeath naam ki ek Resonator ne seal poora karne mein help ki aur Aleph-1 ke saath bahar exile ho gayi. Aur woh future se aayi thi! History ko zaroorat thi ki woh wahan ho.`},
+{c:'#5fe3e6',e:`And somewhere in all of this was Rover. In an earlier iteration, Rover walked beside Jué and founded the city of Jinzhou. As the Astral Modulator, Rover founded the Black Shores, an order that fights the Lament across the world, built around the Tethys System, and created its guardian, the Shorekeeper. Then Rover vanished into a deep sleep, and the world moved on. Against all of this stood the Fractsidus, a cult who believed the Lament was not an ending but humanity's next step, and who grafted Tacet Discords into their own bodies behind Masks of Constraint, dreaming of a "True Lament".`,
+h:`Aur in sab ke beech kahin tha Rover. Pehle ke ek roop mein Rover ne Jué ke saath milke Jinzhou banaya tha. "Astral Modulator" ban ke usne Black Shores banaya, Lament se ladne wali secret team, Tethys System ke saath, aur uski guardian Shorekeeper ko bhi banaya. Phir Rover gehri neend mein {t:chala gaya|chali gayi} aur duniya aage badh gayi. Dusri taraf the Fractsidus, ek cult jo Lament ko insaanon ka evolution maanta hai, monsters ko apne body mein fuse karta hai, Mask of Constraint pehenta hai, aur "True Lament" ka sapna dekhta hai.`},
+{c:'#ffd36b',e:`Rover woke with no memories. Yangyang and Chixia found {t:him|her} and brought {t:him|her} to Jinzhou, where the young Magistrate Jinhsi was already waiting, because Jué had foretold Rover's coming. But Jué itself had vanished. Rover could do something no one else could, absorbing the frequencies of Tacet Discords as Echoes, and the Fractsidus noticed. Their Overseer Scar trapped Rover in illusions and riddles until Jinhsi broke through and arrested him. Scar's confession was chilling: the Fractsidus were hastening the awakening of a Threnodian to bring about another Lament.`,
+h:`Rover ki aankh khuli, kuchh yaad nahi. Yangyang aur Chixia ne usko dhoondha aur Jinzhou le aayi, jahan Magistrate Jinhsi pehle se intezaar kar rahi thi, kyunki Jué ne prophecy di thi. Par Jué khud gayab tha! Rover ki ek anokhi power thi: monsters ki frequency ko Echo bana ke absorb karna. Fractsidus ki nazar pad gayi. Unka Overseer Scar Rover ko apni illusions aur paheliyon mein phasata raha, jab tak Jinhsi ne aake usko pakad nahi liya. Aur Scar ne jo bataya woh darawna tha: Fractsidus ek Threnodian jaga ke naya Lament laana chahte hain.`},
+{c:'#ffd36b',e:`Rover went to the Desorock front with General Jiyan and the Midnight Rangers. Then the storm came to Jinzhou itself: a vast tide of Tacet Discords. Jinhsi's voice rang out over the city in a holographic broadcast, steadying every defender, and Rover fought through Crownless and Dreamless, awakening the power of Havoc. When the battle was over, a small floating cat-like creature named Abby joined Rover. No one, not even Jué, could say where Abby came from.`,
+h:`Rover General Jiyan aur Midnight Rangers ke saath Desorock front pe {t:gaya|gayi}. Phir toofan Jinzhou tak aa gaya: monsters ki poori army! Jinhsi ki awaaz broadcast se poore sheher mein goonji, sabka hausla bana rahe, aur Rover ne Crownless aur Dreamless jaise bosses se lad ke Havoc power jagaayi. Ladai ke baad ek chhoti udti billi jaisi Abby Rover ke saath aa gayi. Abby kahan se aayi, ye Jué tak nahi jaanta.`},
+{c:'#a9e1ff',e:`Then Jinhsi disappeared, and Rover began to dream of Jué. With Changli, Rover climbed Mt. Firmament and found time itself in turmoil: Fractsidus agents and fleeing villagers frozen mid-step, and Jinhsi pushing her powers to the edge. Scar had imprisoned Jué there. When it was over, the Temporal Mandate passed from the Sentinel to the Magistrate, and time on the mountain flowed freely again. Jué kept its promise and told Rover the first true piece of {t:his|her} past: long ago, Rover had been its master, and together they had built Jinzhou. Jué sent Rover on to the Black Shores, where {t:his|her} journey in this world had begun.`,
+h:`Phir Jinhsi gayab ho gayi aur Rover ko Jué ke sapne aane lage. Changli ke saath Rover Mt. Firmament {t:chadha|chadhi}, jahan time hi bigda hua tha: log aur Fractsidus wale beech kadam mein jame hue, aur Jinhsi apni power ki limit tak ja rahi thi. Scar ne Jué ko yahin band kiya tha. End mein Temporal Mandate, time ki power, Sentinel se Magistrate Jinhsi ke paas aa gayi aur pahaad pe time normal ho gaya. Jué ne apna wada nibhaya aur pehla sach bataya: Rover kabhi {t:uska master tha|uski master thi}, aur dono ne milke Jinzhou banaya tha. Phir bola, "Black Shores jao, wahin se tumhari kahani shuru hui thi."`},
+{c:'#5fe3e6',e:`At the Black Shores, the Shorekeeper welcomed Rover home and called {t:him|her} by an old name: Astral Modulator. While Rover had been gone, she and the Tethys System had kept the Shores running, but now anomalies were spreading and a threat hung over the Port City of Guixu. Together they went underground, toward a hidden starry sky, and Rover learned more of who {t:he|she} had been. Rover taught the Shorekeeper that her purpose could be more than guarding the Shores, that it could include bonds and choices of her own. In the end she sacrificed herself so that Rover could go on.`,
+h:`Black Shores pe Shorekeeper ne Rover ka swagat kiya aur purane naam se bulaya: "Astral Modulator." Rover ke peechhe usne aur Tethys System ne sab sambhala tha, par ab gadbad badh rahi thi aur Guixu port city pe khatra tha. Dono zameen ke neeche ek chhupe taaron wale aasmaan tak gaye, aur Rover ko apne past ke aur raaz mile. Rover ne Shorekeeper ko sikhaya ki uski zindagi sirf duty nahi, uske apne rishte aur faisle bhi ho sakte hain. Aur end mein usne Rover ke liye apni qurbaani de di.`},
+{c:'#ff7a9a',e:`Rover sailed to Rinascita and was swept into its tangle of faith, families and politics, from Phoebe of the Order to Carlotta of the Montelli family, Zani, Brant, Roccia and the cunning Cantarella. The Fractsidus, led by the Overseer Cristoforo, were working to fully revive Leviathan, and their Overseer Phrolova moved through the shadows with her own grief. In Avinoleum, Rover uncovered Cartethyia's true story. In Septimont, Rover stood with the Ephor Augusta and the Priestess Iuno, and walked beside Lupa until an anomaly erased her from the story. Fenrico, the Primus, fell under Leviathan's control, woke from it, and spent all his power sealing the gate. Phrolova raced Rover for the Gem, longing to bring back the dead, and Rover told her the truth: the dead do not come back.`,
+h:`Phir Rover Rinascita {t:pahuncha|pahunchi}, aur wahan ki faith, families aur politics ke jaal mein phas {t:gaya|gayi}: Phoebe, Carlotta, Zani, Brant, Roccia, aur chalaak Cantarella. Fractsidus, Overseer Cristoforo ke under, Leviathan ko poori tarah jagana chahte the, aur Phrolova apne dukh ke saath andhere mein ghoom rahi thi. Avinoleum mein Cartethyia ka sach khula. Septimont mein Augusta aur Iuno ke saath Rover {t:khada raha|khadi rahi}, aur Lupa ke saath chalte chalte ek anomaly ne Lupa ko kahani se hi mita diya. Fenrico Leviathan ke kabze se jaaga aur apni saari power gate seal karne mein laga di. Phrolova Gem ke liye Rover se race kar rahi thi, mare hue logon ko wapas laane ke liye, aur Rover ne kadwa sach bola: mare hue wapas nahi aate.`},
+{c:'#ff7a9a',e:`At the last, Imperator revealed the truth of Rinascita's origins and its ties to Leviathan. Revived through the Gem, Leviathan sank back into the Dark Tide like water returning to the sea and reached for its Paradise. Because Rover bore the Mark of the Dark Tide, Leviathan could read Rover's thoughts, so Galbrena and Cartethyia kept their plan even from Rover. Galbrena's Dark Tide bullet sent the frequency of Cartethyia's humanity into the tide, and since Leviathan can sense belief but not truth, the one closest to her had to truly believe she was gone. Rover believed. With all of Rinascita fighting together, Rover defeated Leviathan. The Paradise collapsed, the endless night faded, and dawn broke over the islands. But Imperator was gone.`,
+h:`Aakhir mein Imperator ne Rinascita ka asli itihaas bataya. Gem se jaaga Leviathan wapas Dark Tide mein ghul gaya aur apna "Paradise" banane chala. Rover pe Dark Tide ka Mark tha, toh Leviathan Rover ke dimaag padh sakta tha, isliye Galbrena aur Cartethyia ne apna plan Rover se bhi chhupaya! Galbrena ki Dark Tide wali goli ne Cartethyia ki insaaniyat ki frequency ko tide mein bhej diya, aur Leviathan sirf belief padh sakta hai, sach nahi, toh Rover ko sach mein maanna tha ki Cartethyia chali gayi. Rover ne maana. Phir poore Rinascita ne milke ladai ki aur Rover ne Leviathan ko haraya. Andheri raat khatam hui aur islands pe subah aayi. Par Imperator chala gaya.`},
+{c:'#ff8ad8',e:`Soon the Black Shores caught a high-frequency anomaly, and Rover followed it into Honami City, the Chronorift Metropolis, a modern city trapped in a loop of its own Lament under iridescent skies. Racing through its streets to break the cycle, Rover met Chisa, a former student of Startorch Academy, and she pointed the way to her old school, hidden in a land beneath the ice.`,
+h:`Phir Black Shores ko ek ajeeb high-frequency signal mila, aur Rover Honami City {t:gaya|gayi}, ek modern sheher jo apne hi Lament ke loop mein phasa tha, rangeen aasmaan ke neeche. Loop todte waqt Rover ko mili Chisa, Startorch Academy ki purani student, aur usne raasta dikhaya apne purane school ka, jo barf ke neeche ek chhupi duniya mein hai.`},
+{c:'#9b8cff',e:`Rover dove through a Void Storm into Lahai-Roi, met a student named Lynae, and enrolled at Startorch Academy. Again and again Rover glimpsed a girl who seemed to know {t:him|her}: Aemeath. She was the Exostrider's Resonator, a digital ghost, immune to Voidmatter because she was already gone, slipping through Voidspace into the past to keep closing the loop that let Lahai-Roi exist. And she was Rover's daughter. When Sigillum seized her and carried her into the sky, Aemeath broke free, took control of the Exostrider, and gave herself up to hold Aleph-1 back. Rover woke to find her gone.`,
+h:`Rover Void Storm mein kood ke Lahai-Roi {t:pahuncha|pahunchi}, Lynae se {t:mila|mili}, aur Startorch Academy mein admission liya. Baar baar ek ladki dikhti thi jo Rover ko pehchanti thi: Aemeath. Woh Exostrider ki Resonator thi, ek digital ghost, aur Voidmatter usko chhoo nahi sakta tha kyunki woh pehle hi ja chuki thi. Woh Voidspace se past mein jaake baar baar loop poora karti thi taaki Lahai-Roi bacha rahe. Aur woh Rover ki beti thi. Jab Sigillum usko utha ke aasmaan mein le gaya, Aemeath chhoot gayi, Exostrider ko control kiya, aur Aleph-1 ko rokne ke liye khud ki qurbaani de di. Rover jaaga toh woh nahi thi.`},
+{c:'#9b8cff',e:`Life at Startorch went on. During the New Solar Celebration, President Lucilla sensed a foreign frequency in the Academy's Dark Side, and Rover hunted an infiltrator while helping a girl named Sigirka. Then Chase of the Spacetrek Collective returned from the New Federation with grim news: Voidmatter was about to erupt, and Lahai-Roi would be ground zero. The evacuation began. In the final fight, Aemeath took the Exoswarm as a new body, and Rover freed her from the closed loop at last. The Exostrider, ashamed that others had protected Lahai-Roi while it slept, declared a renewed will to fight for humanity and rose as a Sentinel. It asked Rover for permission to take a new name, "Lahai-Roi", left a gift for its people in Rover's Cassette, and departed Solaris-3, able to return one day. At Startorch, Lucilla and Rover fought to keep Rabelle College open, and won.`,
+h:`Startorch mein zindagi chalti rahi. New Solar Celebration ke time President Lucilla ko Academy ke Dark Side mein ek bahari frequency mehsoos hui, aur Rover ek ghuspaithiye ko dhoondhte hue Sigirka naam ki ladki ki help {t:karta raha|karti rahi}. Phir Spacetrek Collective ka Chase New Federation se bura news laaya: Voidmatter phatne wala hai aur Lahai-Roi uska center hoga. Evacuation shuru. Final ladai mein Aemeath ko Exoswarm se naya body mila, aur Rover ne finally usko loop se azaad kar diya! Exostrider ko sharm aayi ki jab woh so raha tha tab doosron ne Lahai-Roi bachaya, toh usne insaanon ke liye ladne ka naya iraada kiya aur Sentinel ban gaya. Usne Rover se poochha, "Kya main apna naam Lahai-Roi rakh sakta hoon?", logon ke liye Cassette mein gift chhoda, aur Solaris-3 se chala gaya, wapas aane ka raasta khula rakh ke. Aur Startorch mein Lucilla aur Rover ne Rabelle College ko band hone se bacha liya.`},
+{c:'#ffa36b',e:`Back in Huanglong, Rover heard that Yangyang had vanished on an expedition. With her elder sister Suisui, director of the Zhaoming Commerce Guild, Rover went into the fog of the Land of Xuanfang in Mengzhou, met the Warden Liangyu, and fought rogue Autopuppets and escaped Tacet Discords. Suisui had a secret pact with Hsin, the Moon Fox, Mengzhou's Sentinel, and when she tried to bend it to save her sister, Hsin stripped her of her place as a chosen partner. The trail led to Zhuojun Atelier and a mysterious Artisan who coveted the Sentinel's technology, and to a battle against Muyu and the Thousand-Puppet Pavilion.`,
+h:`Wapas Huanglong mein khabar mili ki Yangyang ek expedition pe gayab ho gayi hai. Uski badi behen Suisui ke saath Rover Mengzhou ke Land of Xuanfang ke kohre mein {t:gaya|gayi}, Warden Liangyu mili, aur rogue puppets aur monsters se ladai hui. Suisui ki Hsin, Mengzhou ki Moon Fox Sentinel, ke saath secret deal thi. Behen ko bachane ke liye usne deal todi, toh Hsin ne usse chosen partner ka darja cheen liya. Clues pahunche Zhuojun Atelier aur ek Artisan tak jo Sentinel ki technology chahta tha, aur phir Muyu aur Thousand-Puppet Pavilion se badi ladai hui.`},
+{c:'#ffa36b',e:`Rover followed a pendant left by the Nethermancer, the "Cat of the Nether Lamp". As the Waking Moon Festival came and rumours spread that Xuanfang Hold was doomed, Rover went deep into the Simulacrum Nexus, the framework that holds the Hold's order together, repairing its Heart Realms one by one, including one ruled by Suhsin, beyond Hsin's reach. Then a man from the New Federation stumbled through a door into Xuanfang, haunted by voices, saying the Federated Cities' Resonator War had come back to life inside the Somnoire. Rover boarded the Train of Souls, a wartime train carrying the dead toward a home they could barely remember, and met Lily, a psychotherapist bound to that war. She laid her comrades' regrets to rest, carried their will, and ran on toward tomorrow.`,
+h:`Phir Rover ne Nethermancer, "Cat of the Nether Lamp", ka chhoda hua pendant follow kiya. Waking Moon Festival aaya aur afwaah phaili ki Xuanfang Hold girne wala hai, toh Rover Simulacrum Nexus ke andar {t:gaya|gayi}, jo poore Hold ka system sambhalta hai, aur uske Heart Realms ek ek karke repair kiye, ek toh Suhsin ke kabze mein tha. Phir New Federation ka ek aadmi ek darwaze se Xuanfang mein aa gira, dimaag mein awaazein, aur bola ki Resonator War Somnoire ke andar wapas zinda ho gayi hai. Rover Train of Souls mein {t:chadha|chadhi}, mare hue sainikon ki train jo ghar dhoondh rahi thi, aur mili Lily se. Lily ne apne saathiyon ke adhoore dukh khatam kiye, unka iraada apne saath liya, aur kal ki taraf daud padi.`},
+{c:'#ffffff',e:`So Rover's journey goes on. Jinzhou stands, Rinascita has seen its dawn, Lahai-Roi's Sentinel watches from the stars, and Mengzhou's dream has given up its ghosts. The Fractsidus still dream of their True Lament, the New Federation's war still echoes, and the full truth of who Rover was, and what Abby is, still waits somewhere ahead.`,
+h:`Toh Rover ka safar abhi jaari hai. Jinzhou khada hai, Rinascita ne apni subah dekhi, Lahai-Roi ka Sentinel taaron se dekh raha hai, aur Mengzhou ke sapno ne apne bhoot ko shaanti di. Fractsidus abhi bhi True Lament ka sapna dekh rahe hain, New Federation ki war ki goonj abhi bhi hai, aur Rover asal mein kaun tha, aur Abby kya hai, woh poora sach abhi aage kahin intezaar kar raha hai.`}
+];
+
+/* ---------- STATE ---------- */
+const st={mode:'d',trav:'M',grown:false};
+try{const s=JSON.parse(localStorage.getItem('wwl')||'{}');if(s.mode)st.mode=s.mode;if(s.trav)st.trav=s.trav;if(s.grown)st.grown=true;if(s.bk)st.bk=s.bk}catch(e){}
+const save=()=>{try{localStorage.setItem('wwl',JSON.stringify(st))}catch(e){}};
+const sib=()=>'';
+const fill=s=>s.replace(/\{t:([^|}]*)\|([^}]*)\}/g,(m,a,b)=>st.trav==='M'?a:b).replace(/\{s:([^|}]*)\|([^}]*)\}/g,(m,a,b)=>st.trav==='M'?b:a).split('{T}').join('Rover').split('{S}').join(sib());
+const seg=(m,src,i)=>`<div class="seg" role="group" aria-label="Reading mode" data-src="${src}" data-i="${i}"><button data-m="d" aria-pressed="${m==='d'}">Full story</button><button data-m="s" aria-pressed="${m==='s'}">Simple</button><button data-m="h" aria-pressed="${m==='h'}">Hinglish</button></div>`;
+
+/* ---------- WHOLE STORY ---------- */
+const N=id=>NATIONS.find(n=>n.id===id);
+const WHOLE=[
+{k:'The beginning',c:'#7af0ff',...TRAVELER[0]},
+{k:'Chapter I · Jinzhou',c:N('jinzhou').c,...N('jinzhou').parts[1]},
+{k:'Chapter I · Mt. Firmament',c:N('firmament').c,...N('firmament').parts[1]},
+{k:'Chapter I · Black Shores',c:N('blackshores').c,...N('blackshores').parts[1]},
+{k:'Chapter II · Rinascita',c:N('rinascita').c,...N('rinascita').parts[1]},
+{k:'Chapter II · Honami City',c:N('chronorift').c,...N('chronorift').parts[1]},
+{k:'Chapter III · Lahai-Roi',c:N('lahairoi').c,...N('lahairoi').parts[1]},
+{k:'Chapter IV · Mengzhou',c:N('mengzhou').c,...N('mengzhou').parts[1]}
+];
+const chaps=document.getElementById('chaps'),toc=document.getElementById('toc');
+toc.innerHTML=WHOLE.map((w,i)=>`<a href="#ch${i}" style="--c:${w.c}">${w.k.split(' · ').pop()}</a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function renderWhole(){
+  chaps.innerHTML=WHOLE.map((w,i)=>`<article class="chap" id="ch${i}" style="--c:${w.c}"><div class="k">${w.k}</div><h3>${w.t}</h3>${seg(st.mode,'w',i)}<div class="txt ${st.mode}">${fill(w[st.mode])}</div></article>`).join('');
+  chaps.querySelectorAll('.chap').forEach(c=>io.observe(c));
+}
+
+/* ---------- TREE ---------- */
+const tree=document.getElementById('tree'),svg=document.getElementById('tsvg'),under=document.getElementById('under');
+const CANOPY=NATIONS.filter(n=>n.id!=='fractsidus');
+function layout(){
+  tree.querySelectorAll('.node,.leaf').forEach(n=>n.remove());
+  const W=tree.clientWidth,nar=W<760,cx=W/2,g=st.grown;
+  let P={};
+  if(!nar){
+    const k=Math.min(W,1100),can=g?k*.36:k*.05;
+    P.bud=[cx,can+k*.09];P.fork=[cx,P.bud[1]+k*.10];P.trav=[cx-W*.32,P.fork[1]+k*.06];P.story=[cx+W*.32,P.fork[1]+k*.06];
+    P.core=[cx,P.fork[1]+k*.17];P.ground=P.core[1]+k*.10;P.lore=[cx-W*.25,P.ground+k*.13];P.kh=[cx+W*.25,P.ground+k*.13];P.H=P.lore[1]+k*.08;
+    P.nat=CANOPY.map((n,i)=>{const a=(196+i*(148/(CANOPY.length-1)))*Math.PI/180,rx=W*.42,ry=can+k*.02;return [cx+Math.cos(a)*rx*(i%2?.86:1),P.bud[1]+Math.sin(a)*ry*(i%2?.8:1)]});
+  }else{
+    const rows=Math.ceil(CANOPY.length/2),can=g?rows*124+20:10;
+    P.nat=CANOPY.map((n,i)=>[i%2?W*.75:W*.25,60+Math.floor(i/2)*124+(i%2?46:0)]);
+    P.bud=[cx,can+78];P.fork=[cx,P.bud[1]+90];P.trav=[W*.2,P.fork[1]+70];P.story=[W*.8,P.fork[1]+70];
+    P.core=[cx,P.trav[1]+150];P.ground=P.core[1]+100;P.lore=[W*.24,P.ground+130];P.kh=[W*.76,P.ground+130];P.H=P.lore[1]+90;
+  }
+  tree.style.height=P.H+'px';under.style.height=(P.H-P.ground)+'px';
+  const tw=nar?24:Math.min(W,1100)*.032,gy=P.ground;
+  let s=`<defs><linearGradient id="bark" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a0f3e"/><stop offset=".45" stop-color="#0f6f86"/><stop offset="1" stop-color="#eafcff"/></linearGradient>
+  <radialGradient id="crown"><stop offset="0" stop-color="#7af0ff" stop-opacity=".32"/><stop offset=".5" stop-color="#8a5cff" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  if(g){const top=Math.min(...P.nat.map(p=>p[1]));s+=`<ellipse class="fadein" cx="${cx}" cy="${(top+P.bud[1])/2}" rx="${nar?W*.6:W*.5}" ry="${(P.bud[1]-top)*.9+60}" fill="url(#crown)"/>`}
+  // trunk
+  const [fx,fy]=P.fork;
+  s+=`<path class="fadein" filter="url(#glow)" fill="url(#bark)" d="M${cx-tw*1.9},${gy} C${cx-tw*.9},${gy-30} ${cx-tw*.9},${(gy+fy)/2} ${cx-tw*.45},${fy} L${cx+tw*.45},${fy} C${cx+tw*.9},${(gy+fy)/2} ${cx+tw*.9},${gy-30} ${cx+tw*1.9},${gy} Z"/>`;
+  const strokes=[];
+  const wv=(x1,y1,x2,y2,amp,n,lift)=>{const mx=(x1+x2)/2,my=Math.min(y1,y2)-(lift||0),pts=[];for(let k=0;k<=48;k++){const t=k/48,u=1-t,bx=u*u*x1+2*u*t*mx+t*t*x2,by=u*u*y1+2*u*t*my+t*t*y2,dx=2*u*(mx-x1)+2*t*(x2-mx),dy=2*u*(my-y1)+2*t*(y2-my),L=Math.hypot(dx,dy)||1,o=amp*Math.sin(t*n*Math.PI*2)*Math.sin(t*Math.PI);pts.push((k?'L':'M')+(bx-dy/L*o).toFixed(1)+','+(by+dx/L*o).toFixed(1))}return pts.join(' ')};
+  const add=(d,c,w,dl,cls='')=>strokes.push(`<path class="g ${cls}" d="${d}" stroke="${c}" stroke-width="${w}" style="--dur:1.2s;animation-delay:${dl}s" filter="url(#glow)"/>`);
+  // trunk to bud
+  add(`M${cx},${fy+6} L${cx},${P.bud[1]}`,'#9ff3ff',tw*.55,.2);
+  // side branches
+  const by=fy+(P.core[1]-fy)*.25;
+  add(wv(cx,by,P.trav[0],P.trav[1],nar?8:12,3,40),'#7af0ff',nar?5:7,.3);add(wv(cx,by,P.trav[0],P.trav[1],nar?5:8,5,40),'#a98bff',2,.5);
+  add(wv(cx,by,P.story[0],P.story[1],nar?8:12,3,40),'#ffe58a',nar?5:7,.3);add(wv(cx,by,P.story[0],P.story[1],nar?5:8,5,40),'#ff7ab0',2,.5);
+  // extra decorative twigs on side branches
+  [[P.trav,-1,'#7af0ff'],[P.story,1,'#ffe58a']].forEach(([p,dir,c],j)=>{for(let t=0;t<3;t++){const ex=p[0]+dir*(20+t*16),ey=p[1]-50-t*22;add(`M${(cx+p[0])/2+dir*t*12},${by-28+t*4} Q${ex-dir*20},${ey+30} ${ex},${ey}`,c,2,.9+t*.1)}});
+  // roots
+  [[P.lore,'#ffe58a'],[P.kh,'#ff4a5e']].forEach(([p,c],j)=>{add(wv(cx+(j?1:-1)*tw,gy,p[0],p[1],nar?9:14,2.5,0),c,nar?6:8,.4);add(wv(cx+(j?1:-1)*tw,gy,p[0],p[1],nar?6:9,4.5,0),'#a98bff',1.6,.6)});
+  for(let r=0;r<6;r++){const side=r%2?1:-1,ex=cx+side*(nar?W*.1+r*14:W*.08+r*W*.045),ey=gy+(nar?60:50)+r*14;add(wv(cx+side*tw*.6,gy,ex,ey,5,2+r*.5,0),r%3?'#5fe3e6':'#a98bff',1.4+((6-r)/3),.5+r*.08)}
+  // canopy branches
+  if(g){CANOPY.forEach((n,i)=>{const [x,y]=P.nat[i],[bx,bly]=P.bud;
+    add(wv(bx,bly,x,y,nar?7:11,3,nar?10:40),n.c,nar?4:5,.15+i*.08);add(wv(bx,bly,x,y,nar?4:7,5,nar?10:40),'#ffffff',1.2,.4+i*.08,'faint');
+    for(let t=0;t<3;t++){const a=Math.atan2(y-bly,x-bx)+(t-1)*.7,r=nar?34:46+t*8,lx=x+Math.cos(a)*r,ly=y+Math.sin(a)*r;add(`M${x},${y} L${lx},${ly}`,n.c,1.6,.9+i*.06);
+      strokes.push(`<circle class="fadein" style="animation-delay:${1.4+i*.06}s" cx="${lx}" cy="${ly}" r="${3+t}" fill="${n.c}" filter="url(#glow)"/>`)}
+  })}
+  // data streams
+  strokes.push(`<path class="flow" d="M${cx},${gy} L${cx},${P.bud[1]}" stroke="#e8ffff" stroke-width="3" filter="url(#glow)"/>`);
+  strokes.push(`<path class="flow" d="M${cx-tw*.5},${gy} L${cx-tw*.25},${fy}" stroke="#ff9be6" stroke-width="2" style="animation-duration:3s"/>`);
+  strokes.push(`<path class="flow" d="M${cx+tw*.5},${gy} L${cx+tw*.25},${fy}" stroke="#9bffe0" stroke-width="2" style="animation-duration:2.6s"/>`);
+  [0,1,2].forEach(k=>{strokes.push(`<circle class="ring" cx="${P.core[0]}" cy="${P.core[1]}" r="70" style="animation-delay:${k*1.1}s"/>`);if(g)strokes.push(`<circle class="ring gold" cx="${P.bud[0]}" cy="${P.bud[1]}" r="52" style="animation-delay:${k*1.1+.5}s"/>`)});
+  svg.innerHTML=s+strokes.join('');
+  svg.querySelectorAll('.g').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2));
+  // nodes
+  node('core',P.core,'<span>Lament</span>','Resonance Core','The heart of Solaris-3',{c:'#7af0ff',c2:'#0f6f86'},.1).onclick=()=>open('lore');
+  const bud=node('bud',P.bud,g?'Fold':'Scan','Regions',g?'Tap to fold the waves':'Tap to send out the waves',{c:'#ffe58a',c2:'#8a5cff'},.2);
+  bud.setAttribute('aria-expanded',g);bud.onclick=()=>{st.grown=!st.grown;save();layout();if(st.grown&&nar)setTimeout(()=>document.getElementById('tree-top').scrollIntoView({behavior:'smooth'}),100)};
+  node('',P.trav,'漂','Rover','Your journey',{c:'#7af0ff',c2:'#1b6f8a'},.5).onclick=()=>open('traveler');
+  node('',P.story,'史','Whole Story','Start to end',{c:'#ffe58a',c2:'#c98a12'},.55).onclick=()=>document.getElementById('whole').scrollIntoView({behavior:'smooth'});
+  node('',P.lore,'声','World Lore','Lament, Sentinels, Echoes',{c:'#ffe58a',c2:'#8a5cff'},.7).onclick=()=>open('lore');
+  const kh=N('fractsidus');node('',P.kh,kh.glyph,kh.name,'Villains and Threnodians',kh,.75).onclick=()=>open('fractsidus');
+  if(g){CANOPY.forEach((n,i)=>{const b=node('',P.nat[i],n.glyph,n.name,(n.el===n.name?'Nation':n.el),n,.5+i*.09);b.style.setProperty('--sz',nar?'56px':'66px');b.onclick=()=>open(n.id)});
+    const top=Math.min(...P.nat.map(p=>p[1]));
+    for(let l=0;l<(nar?26:46);l++){const e=document.createElement('i');e.className='leaf';const n=CANOPY[l%CANOPY.length];
+      e.style.cssText=`left:${(nar?.06:.1)*W+Math.random()*W*(nar?.88:.8)}px;top:${top-30+Math.random()*(P.bud[1]-top+40)}px;--c:${n.c};--s:${3+Math.random()*5}px;--d:${3+Math.random()*4}s;--dl:${Math.random()*4}s`;tree.appendChild(e)}}
+}
+function node(cls,[x,y],glyph,label,sub,b,delay){
+  const n=document.createElement('button');n.className='node '+cls;n.style.left=x+'px';n.style.top=y+'px';
+  n.style.setProperty('--c',b.c);n.style.setProperty('--c2',b.c2);n.style.animationDelay=delay+'s';
+  n.innerHTML=`<span class="orb" style="--dl:${(delay*1.7)%3}s">${glyph}</span><b>${label}</b>${sub?`<small>${sub}</small>`:''}`;
+  n.setAttribute('aria-label',label+(sub?': '+sub:''));tree.appendChild(n);return n;
+}
+const legend=document.getElementById('legend');
+legend.innerHTML=NATIONS.map(n=>`<button data-id="${n.id}" style="--c:${n.c}"><i></i>${n.name}</button>`).join('')+`<button data-id="traveler" style="--c:#7af0ff"><i></i>Rover</button><button data-id="lore" style="--c:#ffe58a"><i></i>World Lore</button><a href="#whole" style="--c:#fff"><i></i>Whole Story</a><a href="#storybook" style="--c:#ffe06b"><i></i>Storybook</a>`;
+legend.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+let lastW=0,rt;const ro=new ResizeObserver(()=>{if(Math.abs(tree.clientWidth-lastW)<4)return;lastW=tree.clientWidth;clearTimeout(rt);rt=setTimeout(layout,120)});ro.observe(tree);
+
+/* ---------- PANEL ---------- */
+const panel=document.getElementById('panel'),sheet=document.getElementById('sheet');
+const ORDER=[...CANOPY.map(n=>n.id),'fractsidus','traveler','lore'];
+const NAME=id=>id==='traveler'?'Rover':id==='lore'?'World Lore':N(id).name;
+let cur=null,last=null;
+const partHTML=(p,i,c)=>`<section class="part" style="--c:${c}"><header><h3>${p.t}</h3>${seg(st.mode,'p',i)}</header><div class="txt ${st.mode}">${fill(p[st.mode])}</div></section>`;
+function render(id,dir){
+  cur=id;const i=ORDER.indexOf(id),prev=ORDER[(i-1+ORDER.length)%ORDER.length],next=ORDER[(i+1)%ORDER.length];
+  const n=N(id);let head,body,c;
+  if(n){c=n.c;head=`<div class="kick">${n.el} · ${n.tag}</div><h2 id="ptitle">${n.name}</h2><p>Guardian: <b>${n.archon}</b> · Key threat: <b>${n.ideal}</b></p>`;
+    body=n.parts.map((p,k)=>partHTML(p,k,c)).join('')+`<section class="part" style="--c:${c}"><header><h3>Key people</h3></header><div class="chips">${n.people.map(x=>`<span>${x}</span>`).join('')}</div></section>`;sheet._p=n.parts;}
+  else if(id==='traveler'){c='#7af0ff';head=`<div class="kick">Your own journey</div><h2 id="ptitle">Rover</h2><p>Playing as ${st.trav==='M'?'male':'female'} Rover. Switch at the top and every line updates.</p>`;body=TRAVELER.map((p,k)=>partHTML(p,k,c)).join('');sheet._p=TRAVELER;}
+  else{c='#ffe58a';head=`<div class="kick">The roots under every region</div><h2 id="ptitle">World Lore</h2><p>The Lament, Tacet Discords, Resonators, Sentinels and the Black Shores: the big picture behind every branch.</p>`;body=LORE.map((p,k)=>partHTML(p,k,c)).join('');sheet._p=LORE;}
+  sheet.style.setProperty('--c',c);
+  sheet.innerHTML=`<div class="swap ${dir<0?'back':''}"><div class="shead"><button class="close" id="xb" aria-label="Close">×</button>${head}</div><div class="sbody">${body}<nav class="pnav"><button data-go="${prev}"><small>Previous branch</small>‹ ${NAME(prev)}</button><button data-go="${next}" style="text-align:end"><small>Next branch</small>${NAME(next)} ›</button></nav></div></div>`;
+  sheet.scrollTop=0;
+}
+function open(id){
+  if(!ORDER.includes(id))return;
+  last=document.activeElement;panel.style.top=document.querySelector('.top').offsetHeight+'px';render(id,1);
+  panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(()=>(document.getElementById('xb')||{focus(){}}).focus(),400);history.replaceState(null,'','#'+id);
+}
+function close(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);last&&last.focus&&last.focus()}
+document.getElementById('shade').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#xb'))return close();
+  const go=e.target.closest('[data-go]');if(go){const a=ORDER.indexOf(cur),b=ORDER.indexOf(go.dataset.go);render(go.dataset.go,(b>a||(a===ORDER.length-1&&b===0))?1:-1);return}
+  const mb=e.target.closest('.seg[data-src] button');
+  if(mb){const sg=mb.parentElement,i=+sg.dataset.i,src=sg.dataset.src==='w'?WHOLE:sheet._p,m=mb.dataset.m;
+    sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===mb));
+    const t=sg.parentElement.querySelector('.txt')||sg.closest('.part').querySelector('.txt');t.classList.add('fade');
+    setTimeout(()=>{t.innerHTML=fill(src[i][m]);t.className='txt '+m},220)}
+});
+
+/* ---------- GLOBAL CONTROLS ---------- */
+const gm=document.getElementById('gmode'),ts=document.getElementById('tsel');
+const syncTop=()=>{gm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));ts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.trav))};
+const refresh=()=>{save();syncTop();renderWhole();renderBook();page.querySelectorAll('p').forEach(p=>p.classList.add('in'));chaps.querySelectorAll('.chap').forEach(c=>c.classList.add('in'));if(panel.classList.contains('open'))render(cur,1)};
+gm.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mode=b.dataset.m;st.bk=st.mode==='h'?'h':'e';refresh()}});
+ts.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.trav=b.dataset.t;refresh()}});
+
+
+/* ---------- STORYBOOK ---------- */
+const page=document.getElementById('page'),blang=document.getElementById('blang'),bbar=document.getElementById('bbar');
+if(!st.bk)st.bk=st.mode==='h'?'h':'e';
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pio.unobserve(e.target)}}),{threshold:.15});
+function renderBook(){
+  blang.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.bk));
+  page.innerHTML=BOOK.map(p=>`<p style="--c:${p.c}">${fill(p[st.bk])}</p>`).join('')+`<p class="end">${st.bk==='h'?'Kahani jaari hai…':'To be continued…'}</p>`;
+  page.querySelectorAll('p:not(.end)').forEach(p=>pio.observe(p));
+}
+blang.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.bk=b.dataset.l;save();page.style.opacity=0;setTimeout(()=>{renderBook();page.querySelectorAll('p').forEach(p=>p.classList.add('in'));page.style.opacity=1},250)});
+page.style.transition='opacity .25s';
+addEventListener('scroll',()=>{const r=page.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));bbar.style.width=(t*100)+'%'},{passive:true});
+
+
+/* ---------- STARS ---------- */
+const cv=document.getElementById('stars'),cx2=cv.getContext('2d');let stars=[];
+const cols=['#ffffff','#9ff3ff','#ffe9a0','#d2b8ff','#ffb8d2','#a8ffe0'];let ph=0;
+function sizeStars(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:Math.min(220,innerWidth/5)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.6+.3,p:Math.random()*6.28,s:Math.random()*.02+.005,c:cols[Math.floor(Math.random()*cols.length)]}))}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){cx2.clearRect(0,0,cv.width,cv.height);ph+=.012;[['#7af0ff',.55,26,1.3],['#a98bff',.7,18,2.1],['#ffe58a',.82,12,3.2]].forEach(([c,yy,A,f],q)=>{cx2.globalAlpha=.16;cx2.strokeStyle=c;cx2.lineWidth=1.5;cx2.beginPath();for(let x=0;x<=cv.width;x+=8){const y=cv.height*yy+A*Math.sin(x/cv.width*Math.PI*2*f+ph*(q+1))*Math.sin(x/cv.width*Math.PI);x?cx2.lineTo(x,y):cx2.moveTo(x,y)}cx2.stroke()});for(const s of stars){s.p+=s.s;cx2.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));cx2.fillStyle=s.c;cx2.beginPath();cx2.arc(s.x,s.y,s.r,0,6.28);cx2.fill()}if(!still)requestAnimationFrame(tick)}
+sizeStars();tick();addEventListener('resize',sizeStars);
+
+/* ---------- START ---------- */
+syncTop();renderWhole();renderBook();try{layout()}catch(e){console.error(e)}addEventListener('load',()=>{try{layout()}catch(e){}});lastW=tree.clientWidth;
+const h=location.hash.slice(1);if(ORDER.includes(h))setTimeout(()=>open(h),600);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ORDER.includes(h)&&h!==cur)open(h)});
+}
+</script>
+</body>
+</html>
